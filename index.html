@@ -359,7 +359,7 @@ a.ccard { text-decoration: none; }
       <div class="projets" id="projets"></div>
 
       <div class="shortcuts">
-        <a class="shortcut" href="#productions"><div class="stack" style="gap:6px"><h3>Toutes mes productions</h3><p class="muted">Filtrées par contexte et par compétence C1 à C5</p></div><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="shortcut" href="#productions"><div class="stack" style="gap:6px"><h3>Toutes mes productions</h3><p class="muted">Affiches, réseaux sociaux, print et cartons de pré-séance</p></div><span class="arrow" aria-hidden="true">→</span></a>
         <a class="shortcut" href="#cv"><div class="stack" style="gap:6px"><h3>CV interactif</h3><p class="muted">Expériences, formation et compétences</p></div><span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -372,8 +372,6 @@ a.ccard { text-decoration: none; }
         <p class="kicker">Productions</p>
         <h2>Ce que j'ai réalisé</h2>
       </div>
-      <div class="filters" role="group" aria-label="Filtrer par contexte" id="f-ctx"></div>
-      <div class="filters" role="group" aria-label="Filtrer par compétence" id="f-comp"></div>
       <div id="grid"></div>
     </div>
   </section>
@@ -389,7 +387,7 @@ a.ccard { text-decoration: none; }
       <div class="stack">
         <p class="kicker">CV interactif</p>
         <h2>Mon parcours</h2>
-        <p class="muted">Ouvre chaque expérience pour voir le détail. Les compétences mènent aux productions qui les prouvent.</p>
+        <p class="muted">Ouvre chaque expérience pour voir le détail.</p>
       </div>
       <div class="cv">
         <aside class="cv__id">
@@ -408,7 +406,7 @@ a.ccard { text-decoration: none; }
             <span class="tabs__pill" aria-hidden="true"></span>
             <button type="button" role="tab" id="t-xp" aria-selected="true" aria-controls="p-xp">Expériences</button>
             <button type="button" role="tab" id="t-form" aria-selected="false" aria-controls="p-form">Formation</button>
-            <button type="button" role="tab" id="t-comp" aria-selected="false" aria-controls="p-comp">Compétences</button>
+            <button type="button" role="tab" id="t-comp" aria-selected="false" aria-controls="p-comp">Savoir-faire</button>
           </div>
           <div class="panel" role="tabpanel" id="p-xp" aria-labelledby="t-xp">
             <details class="xp" open>
@@ -451,8 +449,7 @@ a.ccard { text-decoration: none; }
             </details>
           </div>
           <div class="panel" role="tabpanel" id="p-comp" aria-labelledby="t-comp" hidden>
-            <div class="panel" id="comp-list" style="animation:none"></div>
-            <div class="xp" style="padding:18px 20px;display:grid;gap:10px;margin-top:10px">
+            <div class="xp" style="padding:18px 20px;display:grid;gap:10px">
               <p><strong>Savoir-faire :</strong> programmation événementielle, relations distributeurs, stratégie social media, CRM et emailing, suivi KPI et veille</p>
               <p><strong>Outils :</strong> CMS Boost (Boxoffice), Canva, Illustrator, Premiere Pro, CapCut</p>
               <p><strong>Langues :</strong> français (langue maternelle), anglais (B2)</p>
@@ -579,9 +576,6 @@ const PROD = [
   { t: "Stratégie événementielle et site web", a: "Lollapalooza × Marshall", ctx: "scolaire", img: "img/lolla-annonce.jpg", gallery: [["img/lolla-cover.jpg", "Couverture"], ["img/lolla-annonce.jpg", "Visuel d'annonce 16:9"], ["img/lolla-abribus.jpg", "Mise en situation · affichage"], ["img/lolla-affichage.jpg", "Mise en situation · affichage (face)"], ["img/lolla-stories.jpg", "Stories par jour"], ["img/lolla-rising.jpg", "Marshall Rising Stage"], ["img/lolla-scenes.jpg", "Présentation des scènes"], ["img/lolla-prog.jpg", "Programmation complète"], ["img/lolla-vendredi.jpg", "Timetable · vendredi"], ["img/lolla-samedi.jpg", "Timetable · samedi"], ["img/lolla-dimanche.jpg", "Timetable · dimanche"]], link: ["https://readymag.website/u3251480485/6206170/", "Voir le site web (Readymag)"], c: "Simulée", team: "Projet en équipe",
     d: "Recommandation et supports pour une opération Lollapalooza × Marshall à l'Hippodrome ParisLongchamp : visuel d'annonce et affichage, stories, timetables par jour, programmation complète, présentation des scènes dont la Marshall Rising Stage, et un site web réalisé sur Readymag.", comp: ["C1", "C2", "C3"] },
 ].filter((p) => !p.hidden); // hidden: true = masqué du site (on garde les données)
-const CTX = [["all", "Tout"], ["entreprise", "Entreprise"], ["scolaire", "Projets scolaires"], ["freelance", "Freelance"], ["perso", "Personnel"]];
-let fCtx = "all", fComp = "all";
-const match = (p, ctx = fCtx, comp = fComp) => (ctx === "all" || p.ctx === ctx) && (comp === "all" || p.comp.includes(comp));
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* pastille glissante (menu + onglets) */
@@ -624,33 +618,9 @@ const cardHTML = (p, i, n) => `
     </div>
   </article>`;
 function renderGrid() {
-  let n = 0;
-  const html = CTX.slice(1).map(([k, label]) => {
-    const items = PROD.map((p, i) => [p, i]).filter(([p]) => p.ctx === k && match(p));
-    if (!items.length) return "";
-    return `<div class="group"><h3 class="group__t">${label} <span class="count">${items.length}</span></h3><div class="grid">${items.map(([p, i]) => cardHTML(p, i, n++)).join("")}</div></div>`;
-  }).join("");
-  grid.innerHTML = html || `<p class="muted" style="margin-top:var(--e4)">Aucune production pour cette combinaison de filtres.</p>`;
+  grid.innerHTML = `<div class="grid">${PROD.map((p, i) => cardHTML(p, i, i)).join("")}</div>`;
 }
-const fCtxEl = document.getElementById("f-ctx"), fCompEl = document.getElementById("f-comp");
-function buildFilters() {
-  const btn = (k, l, on, n) => `<button type="button" data-k="${k}" aria-pressed="${on}">${l} <span class="count">${n}</span></button>`;
-  fCtxEl.innerHTML = `<span class="filters__lbl">Contexte</span>` + CTX
-    .filter(([k]) => k === "all" || PROD.some(p => p.ctx === k))
-    .map(([k, l]) => btn(k, l, k === fCtx, PROD.filter(p => match(p, k, fComp)).length)).join("");
-  fCompEl.innerHTML = `<span class="filters__lbl">Compétences</span>` + [["all", "Toutes"], ...Object.entries(COMP).map(([c, l]) => [c, `${c} ${l}`])]
-    .map(([k, l]) => btn(k, l, k === fComp, PROD.filter(p => match(p, fCtx, k)).length)).join("");
-}
-function onFilter(el, set) {
-  el.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    set(b.dataset.k); buildFilters(); renderGrid();
-    const again = el.querySelector(`button[data-k="${b.dataset.k}"]`); if (again) again.focus();
-  });
-}
-onFilter(fCtxEl, k => fCtx = k);
-onFilter(fCompEl, k => fComp = k);
-buildFilters(); renderGrid();
+renderGrid();
 
 /* fenêtre production */
 const modal = document.getElementById("modal");
@@ -667,8 +637,7 @@ function openProd(i) {
       <div class="planche">${p.video ? `<figure class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${p.video[0]}" title="${p.t} : ${p.video[1]}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption>${p.video[1]} · <a href="https://www.youtube.com/watch?v=${p.video[0]}" target="_blank" rel="noopener">voir sur YouTube ↗</a></figcaption></figure>` : ""}${vis.length ? vis.map(([src, l]) => `<figure><img class="zoom" src="${src}" alt="${p.t} : ${l}" onload="if(this.naturalWidth>this.naturalHeight*1.2)this.closest('figure').classList.add('land')"><figcaption>${l}</figcaption></figure>`).join("") : `<div class="ph-box"><div class="ph"><div><b>${p.a}</b><span>Visuel à ajouter</span></div></div></div>`}</div>
       <div class="minfo">
         <p style="font-size:17px">${p.d}</p>
-        <dl class="mfacts"><dt>Conditions</dt><dd>${p.c}</dd><dt>Réalisation</dt><dd>${p.team}</dd>${vis.length ? `<dt>Supports</dt><dd>${p.video ? "1 vidéo · " : ""}${vis.length} visuel${vis.length > 1 ? "s" : ""} · clic pour agrandir</dd>` : ""}</dl>
-        <div class="tags">${p.comp.map(c => `<span class="tag tag--v">${c} ${COMP[c]}</span>`).join("")}</div>
+        <dl class="mfacts"><dt>Réalisation</dt><dd>${p.team}</dd>${vis.length ? `<dt>Supports</dt><dd>${p.video ? "1 vidéo · " : ""}${vis.length} visuel${vis.length > 1 ? "s" : ""} · clic pour agrandir</dd>` : ""}</dl>
         ${p.link ? `<a class="btn" href="${p.link[0]}" target="_blank" rel="noopener" style="justify-self:start">${p.link[1]} ↗</a>` : ""}
         ${p.proj ? `<a class="btn" href="#projet-${p.proj}" style="justify-self:start">Voir le projet complet →</a>` : ""}
       </div>
@@ -707,11 +676,10 @@ function renderProject(id) {
         <h2 style="position:relative">${p.t}</h2>
         <p style="font-size:21px;position:relative">${p.sub}</p>
         <p class="muted" style="position:relative">${p.contexte}</p>
-        <div class="tags" style="position:relative">${p.comp.map(c => `<span class="tag tag--v">${c} ${COMP[c]}</span>`).join("")}</div>
       </div>
       <aside class="fiche">
         <p class="kicker">Fiche du projet</p>
-        <dl>${p.fiche.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}<dt>Période</dt><dd>${p.periode}</dd><dt>Conditions</dt><dd>${p.cond}</dd></dl>
+        <dl>${p.fiche.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}<dt>Période</dt><dd>${p.periode}</dd></dl>
       </aside>
     </div>
     <nav class="ptoc" aria-label="Sections du projet">${secs.map(([k, t]) => `<a href="#projet-${p.id}" data-jump="${p.id}-${k}">${t}</a>`).join("")}</nav>
@@ -731,20 +699,12 @@ document.getElementById("projet").addEventListener("click", e => {
   e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: calm ? "auto" : "smooth" });
 });
 
-/* CV : onglets + compétences */
+/* CV : onglets */
 const tabsEl = document.getElementById("tabs"), tabs = tabsEl.querySelectorAll('[role="tab"]');
 tabs.forEach(t => t.addEventListener("click", () => {
   tabs.forEach(x => { x.setAttribute("aria-selected", x === t); document.getElementById(x.getAttribute("aria-controls")).hidden = x !== t; });
   slidePill(tabsEl, t);
 }));
-document.getElementById("comp-list").innerHTML = Object.keys(COMP).map(c => {
-  const n = PROD.filter(p => p.comp.includes(c)).length;
-  return `<button type="button" class="comp" data-c="${c}"><b>${c}</b><span>${COMP_LONG[c]}</span><span>${n} production${n > 1 ? "s" : ""} →</span></button>`;
-}).join("");
-document.getElementById("comp-list").addEventListener("click", e => {
-  const b = e.target.closest(".comp"); if (!b) return;
-  fComp = b.dataset.c; fCtx = "all"; buildFilters(); renderGrid(); location.hash = "productions";
-});
 
 /* navigation par ancre */
 const views = document.querySelectorAll("[data-view]"), navlist = document.getElementById("navlist");
