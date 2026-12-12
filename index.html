@@ -155,6 +155,14 @@ p { margin: 0; max-width: 65ch; }
 .planche figure.land img { height: auto; max-height: 230px; }
 .planche figure.vid { grid-column: 1 / -1; }
 .planche .vid iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; display: block; }
+.planche figure.reel video { width: 100%; height: 210px; object-fit: contain; background: #000; border-radius: 10px; display: block; }
+.planche figure.car { position: relative; cursor: pointer; }
+.planche figure.car .stack-fx { position: relative; }
+.planche figure.car .stack-fx::before, .planche figure.car .stack-fx::after { content: ""; position: absolute; inset: 6px -4px -4px 6px; background: var(--carte-2); border-radius: 10px; z-index: -1; }
+.planche figure.car .stack-fx::after { inset: 12px -8px -8px 12px; opacity: .6; z-index: -2; }
+.planche figure.car .stack-fx { isolation: isolate; }
+.car__badge { position: absolute; top: 14px; left: 14px; background: var(--noir); color: #fff; font: 800 12px var(--f); padding: 5px 10px; border-radius: 999px; pointer-events: none; }
+.lb video { max-height: 84vh; max-width: 100%; border-radius: 18px; background: #000; }
 .planche figcaption { font: 700 12px var(--f); color: var(--gris); text-align: center; }
 .mview--solo .planche { grid-template-columns: minmax(0, 1fr); }
 .mview--solo .planche img { height: min(60vh, 560px); }
@@ -489,7 +497,7 @@ a.ccard { text-decoration: none; }
   </div>
 </footer>
 
-<div class="lb" id="lb" hidden role="dialog" aria-label="Visuel agrandi"><button type="button" class="lb__nav lb__prev" aria-label="Visuel précédent">←</button><figure class="lb__fig"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure><button type="button" class="lb__nav lb__next" aria-label="Visuel suivant">→</button><button type="button" class="lb__close" aria-label="Fermer">✕</button></div>
+<div class="lb" id="lb" hidden role="dialog" aria-label="Visuel agrandi"><button type="button" class="lb__nav lb__prev" aria-label="Visuel précédent">←</button><figure class="lb__fig"><img id="lb-img" alt=""><video id="lb-vid" controls playsinline hidden></video><figcaption id="lb-cap"></figcaption></figure><button type="button" class="lb__nav lb__next" aria-label="Visuel suivant">→</button><button type="button" class="lb__close" aria-label="Fermer">✕</button></div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title"></div>
 
 <script>
@@ -543,8 +551,13 @@ const PROD = [
     d: "Deux carrousels Instagram pour la séance #59 (Look Back) : l'un présente le film et son auteur, l'autre, publié en collaboration avec Eurozoom, revient sur la séance, les storyboards et shikishis offerts aux spectateurs, et l'actualité du film.", comp: ["C2", "C3", "C5"] },
   { t: "Jap'Anim Club · cartons DCP et DOOH", a: "Cinéma Étoile Cosmos", ctx: "entreprise", img: "img/ja56-oeuf-bleu.jpg", c: "Vécue", team: "Projet seul", proj: "japanim",
     d: "Déclinaison des affiches en cartons de pré-séance flat et scope, projetés en salle, et pour les écrans du hall.", comp: ["C2", "C3"] },
-  { t: "Baise-en-ville · ciné-rencontre", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "En partenariat avec Le Pacte", img: "img/bev-affiche.jpg", gallery: [["img/bev-affiche.jpg", "Affiche"], ["img/bev-flyer-1.jpg", "Flyer · recto"], ["img/bev-flyer-2.jpg", "Flyer · verso"], ["img/bev-story.jpg", "Story 9×16"], ["img/bev-flat.jpg", "Visuel écran 16×9"]], c: "Vécue", team: "Projet seul",
-    d: "Ciné-rencontre du dimanche 1er février 2026, séance Sélection 15-25 de l'AFCAE, en présence du réalisateur Martin Jauvat, ancien caissier du Cosmos. Affiche, flyer recto verso, story et visuel écran : le message met en avant le lien du réalisateur avec Chelles.", comp: ["C1", "C2", "C3"] },
+  { t: "Baise-en-ville · avant-première et ciné-rencontre", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "En partenariat avec Le Pacte", img: "img/bev-affiche.jpg", gallery: [["img/bev-invitation.jpg", "Invitation · avant-première"], ["img/bev-infos.jpg", "Post infos pratiques"], ["img/bev-pp.jpg", "Photo de profil Instagram"],
+      { car: "Carrousel · Zoom sur William Lebghil", items: [["img/bev-zoom-1.jpg", "1/7"], ["img/bev-zoom-2.jpg", "2/7"], ["img/bev-zoom-3.jpg", "3/7"], ["img/bev-zoom-4.jpg", "4/7"], ["img/bev-zoom-5.jpg", "5/7"], ["img/bev-zoom-6.jpg", "6/7"], ["img/bev-zoom-7.jpg", "7/7"]] },
+      { car: "Carrousel · Mais c'est quoi un Baise-en-ville ?", items: [["img/bev-cquoi-1.jpg", "1/2"], ["img/bev-cquoi-2.jpg", "2/2"]] },
+      { car: "Carrousel · Le coup de cœur du mois", items: [["img/bev-cdc-1.jpg", "1/4"], ["img/bev-cdc-2.mp4", "2/4 · vidéo", "img/bev-cdc-2.jpg"], ["img/bev-cdc-3.mp4", "3/4 · vidéo", "img/bev-cdc-3.jpg"], ["img/bev-cdc-4.mp4", "4/4 · vidéo", "img/bev-cdc-4.jpg"]] },
+      ["img/bev-reel-j11.mp4", "Reel · J-11", "img/bev-reel-j11.jpg"], ["img/bev-reel-j4.mp4", "Reel · J-4", "img/bev-reel-j4.jpg"],
+      ["img/bev-affiche.jpg", "Affiche · ciné-rencontre"], ["img/bev-flyer-1.jpg", "Flyer · recto"], ["img/bev-flyer-2.jpg", "Flyer · verso"], ["img/bev-story.jpg", "Story 9×16"], ["img/bev-flat.jpg", "Visuel écran 16×9"]], c: "Vécue", team: "Projet seul",
+    d: "Deux rendez-vous autour du film de Martin Jauvat, réalisateur chellois et ancien caissier du Cosmos : l'avant-première du mercredi 14 janvier 2026 en sa présence, puis une ciné-rencontre le dimanche 1er février, séance Sélection 15-25 de l'AFCAE. Invitations, posts et carrousels Instagram, reels, affiche, flyer, story et visuel écran : toute la campagne joue sur le lien du réalisateur avec Chelles.", comp: ["C1", "C2", "C3"] },
   { t: "Nuit de l'Horreur · 31 octobre", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "Avec plusieurs distributeurs", img: "img/nuit-affiche.jpg", video: ["IFT-2yBFKpQ", "Bande-annonce"], gallery: [["img/nuit-teaser.jpg", "Affiche teaser"], ["img/nuit-affiche.jpg", "Affiche programme"]], c: "Vécue", team: "Design en binôme avec Mathis Vérité",
     d: "Marathon horreur du samedi 31 octobre 2026, de 21h à 7h : 5 films, pass à 25 €. Programmation, négociation des droits avec les distributeurs et campagne de communication, lancée par une affiche teaser puis l'affiche programme.", comp: ["C1", "C2", "C3", "C4", "C5"] },
   { t: "Ciné-Frisson · cycle de juillet", a: "Cinéma Étoile Cosmos", ctx: "entreprise", img: "img/frisson-cycle.jpg", gallery: [["img/frisson-cycle.jpg", "Affiche du cycle"], ["img/frisson-obsession.jpg", "Affiche de séance · Obsession"]], c: "Vécue", team: "Projet seul",
@@ -577,6 +590,7 @@ const PROD = [
     d: "Recommandation et supports pour une opération Lollapalooza × Marshall à l'Hippodrome ParisLongchamp : visuel d'annonce et affichage, stories, timetables par jour, programmation complète, présentation des scènes dont la Marshall Rising Stage, et un site web réalisé sur Readymag.", comp: ["C1", "C2", "C3"] },
 ].filter((p) => !p.hidden); // hidden: true = masqué du site (on garde les données)
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isVid = (src) => /\.mp4$/i.test(src || "");
 
 /* pastille glissante (menu + onglets) */
 function slidePill(container, active) {
@@ -629,25 +643,32 @@ function openProd(i) {
   const p = PROD[i]; lastFocus = document.activeElement;
   let vis = p.gallery ? [...p.gallery] : (p.img ? [[p.img, "Visuel"]] : []);
   if (p.img && !vis.some(v => v[0] === p.img)) vis.unshift([p.img, "Visuel principal"]);
-  const solo = vis.length === 1 && !p.video;
+  const nVis = vis.reduce((n, v) => n + (v.car ? v.items.length : 1), 0);
+  const solo = vis.length === 1 && !p.video && !vis[0].car;
   modal.innerHTML = `<div class="modal__box">
     <div class="modal__head"><div class="stack" style="gap:8px"><p class="kicker">${p.a}${p.part ? ` · ${p.part}` : ""}</p><h3 id="m-title">${p.t}</h3></div>
       <button type="button" class="modal__close" aria-label="Fermer">✕</button></div>
     <div class="mview${solo ? " mview--solo" : ""}">
-      <div class="planche">${p.video ? `<figure class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${p.video[0]}" title="${p.t} : ${p.video[1]}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption>${p.video[1]} · <a href="https://www.youtube.com/watch?v=${p.video[0]}" target="_blank" rel="noopener">voir sur YouTube ↗</a></figcaption></figure>` : ""}${vis.length ? vis.map(([src, l]) => `<figure><img class="zoom" src="${src}" alt="${p.t} : ${l}" onload="if(this.naturalWidth>this.naturalHeight*1.2)this.closest('figure').classList.add('land')"><figcaption>${l}</figcaption></figure>`).join("") : `<div class="ph-box"><div class="ph"><div><b>${p.a}</b><span>Visuel à ajouter</span></div></div></div>`}</div>
+      <div class="planche">${p.video ? `<figure class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${p.video[0]}" title="${p.t} : ${p.video[1]}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption>${p.video[1]} · <a href="https://www.youtube.com/watch?v=${p.video[0]}" target="_blank" rel="noopener">voir sur YouTube ↗</a></figcaption></figure>` : ""}${vis.length ? vis.map((v, k) => {
+        if (v.car) { const c = v.items.find(x => !isVid(x[0])) || v.items[0]; return `<figure class="car" data-car="${k}" tabindex="0" role="button" aria-label="Ouvrir le ${v.car} (${v.items.length} visuels)"><div class="stack-fx"><img src="${isVid(c[0]) ? c[2] : c[0]}" alt="${v.car}, première page" style="cursor:pointer"></div><span class="car__badge">${v.items.length} slides</span><figcaption>${v.car}</figcaption></figure>`; }
+        const [src, l, poster] = v;
+        if (isVid(src)) return `<figure class="reel"><video src="${src}" poster="${poster || ""}" controls playsinline preload="none"></video><figcaption>${l}</figcaption></figure>`;
+        return `<figure><img class="zoom" src="${src}" alt="${p.t} : ${l}" onload="if(this.naturalWidth>this.naturalHeight*1.2)this.closest('figure').classList.add('land')"><figcaption>${l}</figcaption></figure>`;
+      }).join("") : `<div class="ph-box"><div class="ph"><div><b>${p.a}</b><span>Visuel à ajouter</span></div></div></div>`}</div>
       <div class="minfo">
         <p style="font-size:17px">${p.d}</p>
-        <dl class="mfacts"><dt>Réalisation</dt><dd>${p.team}</dd>${vis.length ? `<dt>Supports</dt><dd>${p.video ? "1 vidéo · " : ""}${vis.length} visuel${vis.length > 1 ? "s" : ""} · clic pour agrandir</dd>` : ""}</dl>
+        <dl class="mfacts"><dt>Réalisation</dt><dd>${p.team}</dd>${vis.length ? `<dt>Supports</dt><dd>${p.video ? "1 vidéo · " : ""}${nVis} visuel${nVis > 1 ? "s" : ""} · clic pour agrandir</dd>` : ""}</dl>
         ${p.link ? `<a class="btn" href="${p.link[0]}" target="_blank" rel="noopener" style="justify-self:start">${p.link[1]} ↗</a>` : ""}
         ${p.proj ? `<a class="btn" href="#projet-${p.proj}" style="justify-self:start">Voir le projet complet →</a>` : ""}
       </div>
     </div>
     </div>`;
   modal.hidden = false;
+  modal._vis = vis; modal._p = p;
   modal.querySelector(".modal__close").focus();
 }
 
-function closeProd() { if (modal.hidden) return; modal.querySelectorAll("iframe").forEach(f => f.remove()); modal.hidden = true; if (lastFocus) lastFocus.focus(); }
+function closeProd() { if (modal.hidden) return; modal.querySelectorAll("iframe").forEach(f => f.remove()); modal.querySelectorAll("video").forEach(v => v.pause()); modal.hidden = true; if (lastFocus) lastFocus.focus(); }
 grid.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openProd(+c.dataset.p); });
 grid.addEventListener("keydown", e => { const c = e.target.closest(".card"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProd(+c.dataset.p); } });
 modal.addEventListener("click", e => { if (e.target === modal || e.target.closest(".modal__close") || e.target.closest("a")) closeProd(); });
@@ -729,29 +750,44 @@ if (document.fonts) document.fonts.ready.then(() => slidePill(navlist, navlist.q
 
 /* zoom sur les affiches */
 const lb = document.getElementById("lb"), lbi = document.getElementById("lb-img"), lbc = document.getElementById("lb-cap");
-let lbSet = [], lbIdx = 0;
+const lbv = document.getElementById("lb-vid");
+let lbSet = [], lbIdx = 0; // éléments : { src, alt, cap, poster }
 function lbShow(i) {
-  lbIdx = (i + lbSet.length) % lbSet.length; const im = lbSet[lbIdx];
-  lbi.src = im.src; lbi.alt = im.alt;
-  const cap = im.closest("figure")?.querySelector("figcaption")?.textContent || "";
-  lbc.textContent = (cap ? cap + " · " : "") + (lbSet.length > 1 ? `${lbIdx + 1} / ${lbSet.length}` : "");
+  lbIdx = (i + lbSet.length) % lbSet.length; const it = lbSet[lbIdx];
+  const vid = isVid(it.src);
+  lbv.pause(); lbv.hidden = !vid; lbi.hidden = vid;
+  if (vid) { lbv.src = it.src; lbv.poster = it.poster || ""; lbi.removeAttribute("src"); } else { lbi.src = it.src; lbi.alt = it.alt; lbv.removeAttribute("src"); lbv.load(); }
+  lbc.textContent = (it.cap ? it.cap + " · " : "") + (lbSet.length > 1 ? `${lbIdx + 1} / ${lbSet.length}` : "");
   lb.classList.toggle("solo", lbSet.length < 2);
+}
+function lbClose() { lbv.pause(); lb.hidden = true; }
+function openCar(k) {
+  const v = modal._vis[k]; if (!v || !v.car) return;
+  lbSet = v.items.map(([src, l, poster]) => ({ src, poster, alt: `${v.car} : ${l}`, cap: v.car }));
+  lbShow(0); lb.hidden = false;
 }
 document.addEventListener("click", e => {
   if (e.target.closest(".lb__prev")) { lbShow(lbIdx - 1); return; }
   if (e.target.closest(".lb__next")) { lbShow(lbIdx + 1); return; }
+  const car = e.target.closest("figure.car");
+  if (car && !e.target.closest("#lb")) { openCar(+car.dataset.car); return; }
   const img = e.target.closest(".zoom");
   if (img && !e.target.closest("#lb")) {
     const scope = img.closest(".planche, .modal__box, .psec") || document;
-    lbSet = [...scope.querySelectorAll(".zoom")].filter((x, i, a) => a.findIndex(y => y.src === x.src) === i);
-    lbShow(Math.max(0, lbSet.findIndex(x => x.src === img.src))); lb.hidden = false; return;
+    lbSet = [...scope.querySelectorAll(".zoom")].filter((x, i, a) => a.findIndex(y => y.src === x.src) === i)
+      .map(x => ({ src: x.getAttribute("src"), alt: x.alt, cap: x.closest("figure")?.querySelector("figcaption")?.textContent || "" }));
+    lbShow(Math.max(0, lbSet.findIndex(x => x.src === img.getAttribute("src")))); lb.hidden = false; return;
   }
-  if (e.target.closest(".lb__close") || (e.target.closest("#lb") && !e.target.closest(".lb__fig img"))) lb.hidden = true;
+  if (e.target.closest(".lb__close") || (e.target.closest("#lb") && !e.target.closest(".lb__fig img, .lb__fig video"))) lbClose();
+});
+document.addEventListener("keydown", e => {
+  const car = e.target.closest && e.target.closest("figure.car");
+  if (car && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openCar(+car.dataset.car); }
 });
 document.addEventListener("keydown", e => {
   if (!lb.hidden && e.key === "ArrowLeft") { lbShow(lbIdx - 1); return; }
   if (!lb.hidden && e.key === "ArrowRight") { lbShow(lbIdx + 1); return; }
-  if (e.key === "Escape") { if (!lb.hidden) { lb.hidden = true; return; } closeProd(); }
+  if (e.key === "Escape") { if (!lb.hidden) { lbClose(); return; } closeProd(); }
 });
 let lbX = null;
 lb.addEventListener("touchstart", e => { lbX = e.touches[0].clientX; }, { passive: true });
