@@ -232,6 +232,10 @@ p { margin: 0; max-width: 65ch; }
 figcaption { font-size: 15px; color: var(--gris); font-weight: 600; }
 .serie { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 180px); gap: 14px; overflow-x: auto; padding: 6px 2px 14px; scroll-snap-type: x mandatory; }
 .serie figure { scroll-snap-align: start; }
+.kit { display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 14px; align-items: end; }
+.kit figure { margin: 0; flex: none; display: grid; gap: 8px; }
+.kit img { height: clamp(150px, 22vw, 260px); width: auto; border-radius: 12px; cursor: zoom-in; display: block; }
+.kit figcaption { font-size: 14px; color: var(--muted, #6b6878); }
 .sublbl { font: 800 15px var(--f); color: var(--gris); }
 .bars { display: grid; gap: 12px; max-width: 680px; }
 .bar { display: grid; grid-template-columns: 100px minmax(0, 1fr) 56px; gap: var(--e2); align-items: center; font-variant-numeric: tabular-nums; }
@@ -532,75 +536,28 @@ const COMP_LONG = {
 
 /* ---------- Projets (pages complètes) ---------- */
 const PROJ = [
-  { id: "japanim", n: "01", t: "Jap'Anim Club", sub: "Création d'une charte graphique et déploiement sur l'ensemble des supports, de la conception à l'impression",
-    img: "img/ja60-yakuza.jpg", a: "Cinéma Étoile Cosmos", periode: "Octobre 2025 – novembre 2026, environ 14 mois",
-    contexte: "Le cinéma Étoile Cosmos, à Chelles (77), est classé Art et Essai avec les labels Jeune Public et Patrimoine & Mémoire. Créé en 2021, le Jap'Anim Club y propose chaque mois un film d'animation japonaise aux 15–25 ans. En octobre 2025, j'ai mené un diagnostic du club avec la chargée du jeune public, puis j'en ai repris la gestion complète en janvier 2026 : programmation, stratégie de communication et identité visuelle.",
-    fiche: [["Annonceur", "Cinéma Étoile Cosmos, Chelles"], ["Partenaires", "Bulle de Jeux, conservatoire Jacques Higelin, distributeurs des films, ville de Chelles"], ["Cible", "15–25 ans de Chelles et des communes voisines"], ["Objectif", "Un rendez-vous mensuel, 30 spectateurs par séance"], ["Outils", "Canva Pro, DCP-o-matic, Cinemeccanica, Boost Box Office, Meta Business Suite"], ["Supports", "Affiches 120×160 et A3, cartons DCP flat et scope, écrans du hall, Instagram et Facebook, newsletters"]],
+  { id: "japanim", n: "01", t: "Jap'Anim Club", sub: "Une charte graphique pour rendre le club reconnaissable, déclinée chaque mois sur tous les supports",
+    img: "img/ja60-yakuza.jpg", a: "Cinéma Étoile Cosmos", periode: "Octobre 2025 – novembre 2026",
+    contexte: "Le club d'animation japonaise du Cosmos, pour les 15–25 ans. Le public venait voir un film, pas le Jap'Anim Club : j'ai repris le club en janvier 2026 et créé son identité.",
+    fiche: [["Annonceur", "Cinéma Étoile Cosmos, Chelles"], ["Cible", "15–25 ans"], ["Objectif", "30 spectateurs par séance"], ["Outils", "Canva Pro, DCP-o-matic, Meta Business Suite, Boost Box Office"]],
     secs: [
-      ["diagnostic", "Diagnostic", [
-        { p: "Construit à partir de l'historique du club, des chiffres de billetterie et d'une veille sur la communication de cinémas comparables (Ciné Saint-Leu, Le Méliès, cinéma Alice Guy). Chaque constat est relié à sa conséquence pour la communication." },
-        { swot: [
-          ["Forces", ["Club installé depuis 2021 : un noyau de spectateurs déjà sensibilisés.", "Partenariats avec Bulle de Jeux et le conservatoire : un accès direct à la cible.", "Supports propres au cinéma (salle, hall, site, newsletters) : communiquer sans achat d'espace."]],
-          ["Faiblesses", ["Aucune identité visuelle : chaque affiche avait son style, le public ne reconnaissait pas le club.", "Séances irrégulières (6 séances, 95 entrées en 2025) : impossible de créer une habitude.", "Communication limitée à Instagram, avec un faible engagement."]],
-          ["Opportunités", ["Fort engouement des 15–25 ans pour l'anime et le manga.", "Attente d'expériences collectives, que la salle offre mieux que le streaming.", "Relais locaux gratuits : actu.fr, Chelles Mag, Pass Culture."]],
-          ["Menaces", ["Concurrence des grands circuits (CGR, UGC, MK2) sur les sorties anime attendues.", "Consommation à domicile en streaming.", "Image « intello » de l'Art et Essai chez les jeunes."]] ] },
-        { quote: "Le club a un public potentiel, des partenaires et des canaux gratuits, mais il n'existe pas encore comme une marque : le public vient voir un film, pas le Jap'Anim Club." } ]],
-      ["strategie", "Problématique et stratégie", [
-        { quote: "Comment rendre le Jap'Anim Club reconnaissable au premier coup d'œil auprès des 15–25 ans, alors que chaque affiche avait jusque-là son propre style ?" },
-        { cards: [
-          ["Positionnement", "« Le rendez-vous anime qui allie grand écran, actu manga et communauté pour vibrer ensemble. » Distinctif, crédible, attractif et durable : il ne dépend d'aucun film en particulier."],
-          ["Cibles", "Principale : les 15–25 ans, fans de culture japonaise, très présents sur Instagram et TikTok. Cœur de cible : les habitués du club et les clients de Bulle de Jeux. Secondaire : les 18–35 ans amateurs d'animation. Amplificatrices : partenaires, distributeurs, presse locale, ville, Pass Culture."],
-          ["Objectifs", "Cognitif : faire identifier le club au premier regard, quel que soit le film. Affectif : moderniser l'image de l'Art et Essai et faire percevoir le club comme une communauté. Conatif : un rendez-vous mensuel à 30 spectateurs par séance."],
-          ["Copy stratégie", "Promesse : chaque 2e vendredi, l'anime se vit en grand et ensemble. Preuves : date fixe, films liés à l'actu manga, partenaires de fans, bonus des distributeurs. Ton : passionné et accessible, expert sans être élitiste."] ] } ]],
-      ["solution", "Solution : la charte du club", [
-        { p: "Une charte propre au Jap'Anim Club : palette, typographies, règles d'usage, et un gabarit fixe dans lequel seuls le visuel du film et les informations de la séance changent." },
-        { cards: [
-          ["La sobriété", "Les visuels d'animation japonaise sont déjà très riches. Un cadre sobre et constant les met en valeur au lieu de les concurrencer, tout en rendant le club identifiable d'un support à l'autre."],
-          ["Le gabarit", "Il garantit la cohérence dans le temps et permet de produire chaque mois tous les supports, seule, plus rapidement."],
-          ["Le numéro de séance", "Utilisé comme élément graphique, il donne une continuité à la série et rappelle que le club a une histoire."] ] },
-        { ba: [["img/avant-metropolis.jpg", "img/ja55-metropolis.jpg", "#55 Metropolis"], ["img/avant-oeuf.jpg", "img/ja56-oeuf-bleu.jpg", "#56"], ["img/avant-heron.jpg", "img/ja57-heron.jpg", "#57"]] },
-        { serie: [["img/ja55-metropolis.jpg", "#55"], ["img/ja56-oeuf-bleu.jpg", "#56"], ["img/ja56-oeuf-rouge.jpg", "#56 variante"], ["img/ja57-heron.jpg", "#57"], ["img/ja57-heron-profil.jpg", "#57 variante"], ["img/ja58-scarlet.jpg", "#58"], ["img/ja58-scarlet-rouge.jpg", "#58 variante"], ["img/ja59-lookback.jpg", "#59"], ["img/ja60-yakuza.jpg", "#60"], ["img/ja61-ghost.jpg", "#61"], ["img/ja62-laputa.jpg", "#62"], ["img/ja63-akira.jpg", "#63"], ["img/ja64-memories.jpg", "#64"], ["img/ja65-oreille.jpg", "#65"], ["img/ja66-ongaku.jpg", "#66"]] } ]],
-      ["dispositif", "Dispositif de diffusion", [
-        { p: "Un dispositif qui privilégie les moyens sans achat d'espace, en cohérence avec un budget de communication limité (modèle PESO)." },
-        { table: [["Moyen", "Supports et formats", "Pourquoi"],
-          ["Affichage local · Owned", "Affiches 120×160 aux arrêts de bus (avec la ville), A3 chez les commerçants", "Rappeler la date fixe sur les trajets quotidiens de la cible, à coût réduit"],
-          ["Supports du cinéma · Owned", "Cartons flat et scope en salle, écrans du hall, site et newsletters", "Toucher des spectateurs déjà présents et intéressés"],
-          ["Réseaux sociaux · Shared", "Publications, carrousels et stories Instagram et Facebook", "Parler à la cible là où elle s'informe, en formats courts"],
-          ["Presse et institutions · Earned", "actu.fr, Chelles Mag, Pass Culture", "Une visibilité gratuite et la crédibilité d'un tiers"],
-          ["Partenariats · hors-média", "Relais chez Bulle de Jeux et au conservatoire", "Atteindre le cœur de cible dans ses lieux de passion"]] } ]],
-      ["etapes", "Méthode et étapes", [
-        { etapes: [
-          ["Diagnostic", "Octobre 2025, avec la chargée du jeune public."],
-          ["Veille", "Communication de cinémas comparables et actualité manga, avec Bulle de Jeux."],
-          ["Date fixe", "Une séance chaque 2e vendredi du mois, à partir de janvier 2026."],
-          ["Charte et gabarit", "Création, puis validation par la direction du cinéma."],
-          ["Déclinaison mensuelle", "Sur tous les supports, à partir du matériel officiel fourni et validé par les distributeurs."],
-          ["Préparation des fichiers", "Selon leur destination : impression grand format, projection DCP flat et scope, écrans du hall, réseaux sociaux."],
-          ["Diffusion", "Chaque mois, sur l'ensemble du dispositif."],
-          ["Suivi", "Entrées après chaque séance, comparées aux années précédentes ; statistiques Instagram et newsletters."] ] } ]],
+      ["avant", "Avant / après", [
+        { quote: "Comment rendre le club reconnaissable au premier coup d'œil, alors que chaque affiche avait son propre style ?" },
+        { ba: [["img/avant-metropolis.jpg", "img/ja55-metropolis.jpg", "#55 Metropolis"], ["img/avant-oeuf.jpg", "img/ja56-oeuf-bleu.jpg", "#56"], ["img/avant-heron.jpg", "img/ja57-heron.jpg", "#57"]] } ]],
+      ["serie", "La série", [
+        { serie: [["img/ja55-metropolis.jpg", "#55"], ["img/ja56-oeuf-bleu.jpg", "#56"], ["img/ja57-heron.jpg", "#57"], ["img/ja58-scarlet.jpg", "#58"], ["img/ja59-lookback.jpg", "#59"], ["img/ja60-yakuza.jpg", "#60"], ["img/ja61-ghost.jpg", "#61"], ["img/ja62-laputa.jpg", "#62"], ["img/ja63-akira.jpg", "#63"], ["img/ja64-memories.jpg", "#64"], ["img/ja65-oreille.jpg", "#65"], ["img/ja66-ongaku.jpg", "#66"]] },
+        { cards: [["Un cadre sobre", "Il met en valeur le visuel du film au lieu de le concurrencer."], ["Un gabarit", "Seuls le visuel et les infos changent : chaque support se crée plus vite."], ["Le numéro de séance", "Il donne une continuité à la série et rappelle l'histoire du club."]] } ]],
+      ["declinaisons", "Une séance, tous les supports", [
+        { p: "Exemple avec #61 Ghost in the Shell : la même charte, adaptée aux contraintes de chaque support." },
+        { kit: [["img/ja61-ghost.jpg", "Affiche 120×160 et A3"], ["img/ja61-story.jpg", "Story Instagram"], ["img/ja61-flat.jpg", "Carton DCP flat"], ["img/ja61-scope.jpg", "Carton DCP scope"], ["img/ja61-nl.jpg", "Newsletter"]] },
+        { sublbl: "Réseaux sociaux" },
+        { kit: [["img/ig-eurozoom-1.jpg", "#59 · carrousel avec Eurozoom"], ["img/ja60-car-1.jpg", "#60 · carrousel"], ["img/ja60-concours.jpg", "#60 · concours"], ["img/ja62-story.jpg", "#62 · story"]] } ]],
       ["resultats", "Résultats", [
-        { kpis: [["220", "entrées en 2026"], ["95", "entrées en 2025"], ["11", "séances en 2026, contre 6"], ["12,8 %", "meilleur taux d'engagement Instagram"]] },
-        { sublbl: "Entrées par séance en 2026 (billetterie)" },
+        { kpis: [["220", "entrées en 2026, contre 95 en 2025"], ["11", "séances, contre 6"], ["2 637", "comptes touchés par le post #59 avec le distributeur"], ["33 %", "d'ouverture des newsletters"]] },
         { bars: [["#55", 3], ["#56", 15], ["#57", 28], ["#58", 24], ["#59", 40], ["#60", 14], ["#61", 21], ["#62", 10], ["#63", 41], ["#64", 7], ["#65", 17]] },
-        { sublbl: "Instagram (Meta Business Suite, relevé du 13 décembre 2026)" },
-        { table: [["Publication", "Date", "Vues", "Couverture", "Interactions", "Engagement"],
-          ["#59 Look Back, annonce avec le distributeur", "5 mai 2026", "6,6 K", "2 637", "337", "12,8 %"],
-          ["#59 Look Back, retour en images", "8 mai 2026", "1,2 K", "440", "34", "7,7 %"],
-          ["#61 Ghost in the Shell", "6 juillet 2026", "624", "240", "12", "5,0 %"],
-          ["#64 Memories", "5 octobre 2026", "616", "260", "14", "5,4 %"],
-          ["#65 Si tu tends l'oreille (reel)", "12 novembre 2026", "863", "653", "42", "6,4 %"]] },
-        { p: "La publication faite avec le distributeur de #59 a touché quatre à dix fois plus de comptes que les autres, et c'est l'une des séances les plus fréquentées (40 entrées). Point de vigilance : l'audience touchée a surtout 25–34 ans, puis 18–24 ans ; les 15–17 ans restent peu visibles." },
-        { sublbl: "Newsletters (Boost Box Office)" },
-        { p: "Envoyées à environ 1 500 contacts, elles sont ouvertes par près d'un destinataire sur trois (33,88 % et 32,45 %), mais très peu cliquent vers la réservation (1,17 % et 0,81 %). Elles informent sans assez inciter à l'action." } ]],
-      ["evaluation", "Évaluation : prévu / réalisé", [
-        { table: [["Indicateur", "Prévu", "Réalisé 2026", "Décision"],
-          ["Entrées moyennes par séance", "30", "20", "Renforcer la relance dans les jours qui précèdent chaque séance"],
-          ["Séances à 30 entrées ou plus", "Toutes", "2 sur 11 (#59 et #63)", "Poursuivre le travail de notoriété du club lui-même"],
-          ["Entrées annuelles", "En hausse", "220, contre 95 en 2025", "Conserver la date fixe et la charte"],
-          ["Engagement Instagram", "Non fixé", "De 5,0 % à 12,8 %", "Privilégier les collaborations avec les distributeurs et les reels"],
-          ["Newsletters : ouverture / clic", "Non fixé", "33 % / moins de 1,2 %", "Bouton de réservation plus visible, envoi plus proche de la séance"]] },
-        { p: "Analyse critique : la hausse de fréquentation ne peut pas être attribuée à la seule charte, car la date fixe et le choix des films y contribuent aussi. Les écarts entre séances montrent que le club n'attire pas encore par lui-même." },
-        { p: "Pour la suite : un court questionnaire en sortie de salle (QR code) pour mesurer la reconnaissance du club, un suivi Instagram dès la première séance, et la collecte des contacts des spectateurs pour les relancer." } ]],
+        { p: "Fréquentation plus que doublée, mais 20 entrées en moyenne pour un objectif de 30 : le public suit encore le titre du film." } ]],
+      ["suite", "Et après", [
+        { cards: [["Relancer plus tôt", "Newsletter plus proche de la séance, avec un bouton de réservation visible."], ["Miser sur les distributeurs", "Les posts en collaboration et les reels touchent le plus de monde."], ["Mesurer la reconnaissance", "Un questionnaire en sortie de salle (QR code)."]] } ]],
     ],
     annexes: [["Cahier des charges", "Impression des affiches #66"], ["Demandes de devis", "Exaprint, Ma Bonne Impression, L'Atelier 2up"], ["Charte graphique", "Couleurs, typographies, règles d'usage"]] },
   { id: "projet-02", n: "02", t: "XX", sub: "Projet à définir",
@@ -771,7 +728,8 @@ function renderProject(id) {
     x.table ? `<div class="ptable"><table><thead><tr>${x.table[0].map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${x.table.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div>` :
     x.etapes ? `<ol class="etapes">${x.etapes.map(([a, b]) => `<li><div><strong>${a}</strong><span class="muted">${b}</span></div></li>`).join("")}</ol>` :
     x.ba ? `<p class="sublbl">Avant / après</p><div class="ba">${x.ba.map(([a, b, l]) => `<figure><div class="pair"><img class="zoom" src="${a}" alt="${l}, ancienne affiche"><img class="zoom" src="${b}" alt="${l}, nouvelle affiche"></div><figcaption>${l} : avant, puis après la refonte</figcaption></figure>`).join("")}</div>` :
-    x.serie ? `<p class="sublbl" style="margin-top:var(--e2)">La série</p><div class="serie">${x.serie.map(([s, l]) => `<figure><img class="zoom" src="${s}" alt="Affiche ${l}"><figcaption>${l}</figcaption></figure>`).join("")}</div>` :
+    x.serie ? `<div class="serie">${x.serie.map(([s, l]) => `<figure><img class="zoom" src="${s}" alt="Affiche ${l}"><figcaption>${l}</figcaption></figure>`).join("")}</div>` :
+    x.kit ? `<div class="kit">${x.kit.map(([s, l]) => `<figure><img class="zoom" src="${s}" alt="${l}"><figcaption>${l}</figcaption></figure>`).join("")}</div>` :
     x.bars ? (() => { const m = Math.max(...x.bars.map(d => d[1])); return `<div class="bars" role="img" aria-label="Entrées par séance : ${x.bars.map(d => d[1]).join(", ")}">${x.bars.map(([l, v]) => `<div class="bar"><span class="bar__lbl">${l}</span><div class="bar__track"><div class="bar__fill" data-w="${v / m * 100}"></div></div><span class="bar__val" data-v="${v}">${v}</span></div>`).join("")}</div>`; })() : "";
   const body = p.secs ? p.secs.map(([k, t, bl]) => sec(k, t, bl.map(blk).join(""))).join("") +
     sec("annexes", "Annexes", `<div class="annexes">${p.annexes.map(([a, b]) => `<div class="annexe"><span class="annexe__ic" aria-hidden="true">PDF</span><strong>${a}</strong><span class="muted" style="font-size:15px">${b}</span><span class="status">Document à intégrer</span></div>`).join("")}</div>`) :
