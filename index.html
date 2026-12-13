@@ -155,6 +155,26 @@ p { margin: 0; max-width: 65ch; }
 .planche figure.land img { height: auto; max-height: 230px; }
 .planche figure.vid { grid-column: 1 / -1; }
 .planche .vid iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; display: block; }
+.swot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.swot__c { background: var(--carte); border-radius: var(--r-m, 18px); padding: 20px 22px; }
+.swot__c:nth-child(2), .swot__c:nth-child(4) { background: var(--carte-2); }
+.swot__c ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: 16px; }
+.pquote { margin: 0; padding: 22px 26px; border-left: 5px solid var(--violet); background: var(--violet-clair); border-radius: 0 18px 18px 0; font: 700 clamp(18px, 2vw, 22px)/1.4 var(--f); }
+.pcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.pcard2 { background: var(--carte); border-radius: 18px; padding: 20px 22px; }
+.pcard2 h4 { margin: 0 0 8px; font: 800 18px var(--f); color: var(--violet); }
+.pcard2 p { margin: 0; font-size: 16px; line-height: 1.5; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.kpi { background: var(--noir); color: #fff; border-radius: 18px; padding: 20px 22px; display: grid; gap: 4px; }
+.kpi strong { font: 800 clamp(30px, 4vw, 42px)/1 var(--f); color: #fff; }
+.kpi span { font-size: 15px; opacity: .8; }
+.ptable { overflow-x: auto; border-radius: 18px; background: var(--carte); }
+.ptable table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+.ptable th, .ptable td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--carte-2); vertical-align: top; }
+.ptable thead th { font-weight: 800; background: var(--carte-2); }
+.ptable tbody th { font-weight: 700; }
+.ptable tr:last-child > * { border-bottom: 0; }
+@media (max-width: 700px) { .swot { grid-template-columns: 1fr; } }
 .planche figure.reel video { width: 100%; height: 210px; object-fit: contain; background: #000; border-radius: 10px; display: block; }
 .planche figure.car { position: relative; cursor: pointer; }
 .planche figure.car .stack-fx { position: relative; }
@@ -512,22 +532,76 @@ const COMP_LONG = {
 
 /* ---------- Projets (pages complètes) ---------- */
 const PROJ = [
-  { id: "japanim", n: "01", t: "Jap'Anim Club", sub: "Reprise et restructuration du club : programmation et communication",
-    img: "img/ja60-yakuza.jpg", a: "Cinéma Étoile Cosmos", periode: "Octobre 2025 – novembre 2026", cond: "Vécue · en autonomie",
-    comp: ["C1", "C2", "C3", "C4", "C5"],
-    contexte: "Le Jap'Anim Club propose chaque mois un film d'animation japonaise au Cosmos, pour les 15–25 ans. Fin 2025, le club n'avait plus de rythme : séances irrégulières, films choisis sans fil conducteur, communication réduite à Instagram. Après une réflexion lancée en octobre 2025, j'ai repris le club en janvier 2026 : programmation, stratégie de communication et identité visuelle.",
-    fiche: [["Annonceur", "Cinéma Étoile Cosmos, Chelles"], ["Partenaires", "Bulle de Jeux, conservatoire Jacques Higelin"], ["Cible", "15–25 ans"], ["Objectif", "Un rendez-vous mensuel régulier, 30 spectateurs par séance"], ["Supports", "Affiches A3 et 120×160, newsletters, presse locale, Pass Culture, Instagram, cartons DCP"]],
-    etapes: [
-      ["Diagnostic", "Octobre 2025 : constat d'un club irrégulier et d'une communication à l'arrêt, réflexion menée avec la chargée du jeune public."],
-      ["Veille", "Communication de trois cinémas (Ciné Saint-Leu, Le Méliès, cinéma Alice Guy) et sorties manga, avec Bulle de Jeux."],
-      ["Programmation", "Une séance chaque 2e vendredi du mois, chaque film choisi en lien avec l'actualité manga."],
-      ["Nouvelle charte", "Une identité plus sobre et repérable, qui accélère la création de chaque support."],
-      ["Diffusion", "Newsletters, actu.fr, Chelles Mag, site du cinéma, Pass Culture, Instagram et affichage sur 6 arrêts de bus."],
-      ["Suivi", "Relevé des entrées par séance et comparaison avec 2024 et 2025."],
+  { id: "japanim", n: "01", t: "Jap'Anim Club", sub: "Création d'une charte graphique et déploiement sur l'ensemble des supports, de la conception à l'impression",
+    img: "img/ja60-yakuza.jpg", a: "Cinéma Étoile Cosmos", periode: "Octobre 2025 – novembre 2026, environ 14 mois",
+    contexte: "Le cinéma Étoile Cosmos, à Chelles (77), est classé Art et Essai avec les labels Jeune Public et Patrimoine & Mémoire. Créé en 2021, le Jap'Anim Club y propose chaque mois un film d'animation japonaise aux 15–25 ans. En octobre 2025, j'ai mené un diagnostic du club avec la chargée du jeune public, puis j'en ai repris la gestion complète en janvier 2026 : programmation, stratégie de communication et identité visuelle.",
+    fiche: [["Annonceur", "Cinéma Étoile Cosmos, Chelles"], ["Partenaires", "Bulle de Jeux, conservatoire Jacques Higelin, distributeurs des films, ville de Chelles"], ["Cible", "15–25 ans de Chelles et des communes voisines"], ["Objectif", "Un rendez-vous mensuel, 30 spectateurs par séance"], ["Outils", "Canva Pro, DCP-o-matic, Cinemeccanica, Boost Box Office, Meta Business Suite"], ["Supports", "Affiches 120×160 et A3, cartons DCP flat et scope, écrans du hall, Instagram et Facebook, newsletters"]],
+    secs: [
+      ["diagnostic", "Diagnostic", [
+        { p: "Construit à partir de l'historique du club, des chiffres de billetterie et d'une veille sur la communication de cinémas comparables (Ciné Saint-Leu, Le Méliès, cinéma Alice Guy). Chaque constat est relié à sa conséquence pour la communication." },
+        { swot: [
+          ["Forces", ["Club installé depuis 2021 : un noyau de spectateurs déjà sensibilisés.", "Partenariats avec Bulle de Jeux et le conservatoire : un accès direct à la cible.", "Supports propres au cinéma (salle, hall, site, newsletters) : communiquer sans achat d'espace."]],
+          ["Faiblesses", ["Aucune identité visuelle : chaque affiche avait son style, le public ne reconnaissait pas le club.", "Séances irrégulières (6 séances, 95 entrées en 2025) : impossible de créer une habitude.", "Communication limitée à Instagram, avec un faible engagement."]],
+          ["Opportunités", ["Fort engouement des 15–25 ans pour l'anime et le manga.", "Attente d'expériences collectives, que la salle offre mieux que le streaming.", "Relais locaux gratuits : actu.fr, Chelles Mag, Pass Culture."]],
+          ["Menaces", ["Concurrence des grands circuits (CGR, UGC, MK2) sur les sorties anime attendues.", "Consommation à domicile en streaming.", "Image « intello » de l'Art et Essai chez les jeunes."]] ] },
+        { quote: "Le club a un public potentiel, des partenaires et des canaux gratuits, mais il n'existe pas encore comme une marque : le public vient voir un film, pas le Jap'Anim Club." } ]],
+      ["strategie", "Problématique et stratégie", [
+        { quote: "Comment rendre le Jap'Anim Club reconnaissable au premier coup d'œil auprès des 15–25 ans, alors que chaque affiche avait jusque-là son propre style ?" },
+        { cards: [
+          ["Positionnement", "« Le rendez-vous anime qui allie grand écran, actu manga et communauté pour vibrer ensemble. » Distinctif, crédible, attractif et durable : il ne dépend d'aucun film en particulier."],
+          ["Cibles", "Principale : les 15–25 ans, fans de culture japonaise, très présents sur Instagram et TikTok. Cœur de cible : les habitués du club et les clients de Bulle de Jeux. Secondaire : les 18–35 ans amateurs d'animation. Amplificatrices : partenaires, distributeurs, presse locale, ville, Pass Culture."],
+          ["Objectifs", "Cognitif : faire identifier le club au premier regard, quel que soit le film. Affectif : moderniser l'image de l'Art et Essai et faire percevoir le club comme une communauté. Conatif : un rendez-vous mensuel à 30 spectateurs par séance."],
+          ["Copy stratégie", "Promesse : chaque 2e vendredi, l'anime se vit en grand et ensemble. Preuves : date fixe, films liés à l'actu manga, partenaires de fans, bonus des distributeurs. Ton : passionné et accessible, expert sans être élitiste."] ] } ]],
+      ["solution", "Solution : la charte du club", [
+        { p: "Une charte propre au Jap'Anim Club : palette, typographies, règles d'usage, et un gabarit fixe dans lequel seuls le visuel du film et les informations de la séance changent." },
+        { cards: [
+          ["La sobriété", "Les visuels d'animation japonaise sont déjà très riches. Un cadre sobre et constant les met en valeur au lieu de les concurrencer, tout en rendant le club identifiable d'un support à l'autre."],
+          ["Le gabarit", "Il garantit la cohérence dans le temps et permet de produire chaque mois tous les supports, seule, plus rapidement."],
+          ["Le numéro de séance", "Utilisé comme élément graphique, il donne une continuité à la série et rappelle que le club a une histoire."] ] },
+        { ba: [["img/avant-metropolis.jpg", "img/ja55-metropolis.jpg", "#55 Metropolis"], ["img/avant-oeuf.jpg", "img/ja56-oeuf-bleu.jpg", "#56"], ["img/avant-heron.jpg", "img/ja57-heron.jpg", "#57"]] },
+        { serie: [["img/ja55-metropolis.jpg", "#55"], ["img/ja56-oeuf-bleu.jpg", "#56"], ["img/ja56-oeuf-rouge.jpg", "#56 variante"], ["img/ja57-heron.jpg", "#57"], ["img/ja57-heron-profil.jpg", "#57 variante"], ["img/ja58-scarlet.jpg", "#58"], ["img/ja58-scarlet-rouge.jpg", "#58 variante"], ["img/ja59-lookback.jpg", "#59"], ["img/ja60-yakuza.jpg", "#60"], ["img/ja61-ghost.jpg", "#61"], ["img/ja62-laputa.jpg", "#62"], ["img/ja63-akira.jpg", "#63"], ["img/ja64-memories.jpg", "#64"], ["img/ja65-oreille.jpg", "#65"], ["img/ja66-ongaku.jpg", "#66"]] } ]],
+      ["dispositif", "Dispositif de diffusion", [
+        { p: "Un dispositif qui privilégie les moyens sans achat d'espace, en cohérence avec un budget de communication limité (modèle PESO)." },
+        { table: [["Moyen", "Supports et formats", "Pourquoi"],
+          ["Affichage local · Owned", "Affiches 120×160 aux arrêts de bus (avec la ville), A3 chez les commerçants", "Rappeler la date fixe sur les trajets quotidiens de la cible, à coût réduit"],
+          ["Supports du cinéma · Owned", "Cartons flat et scope en salle, écrans du hall, site et newsletters", "Toucher des spectateurs déjà présents et intéressés"],
+          ["Réseaux sociaux · Shared", "Publications, carrousels et stories Instagram et Facebook", "Parler à la cible là où elle s'informe, en formats courts"],
+          ["Presse et institutions · Earned", "actu.fr, Chelles Mag, Pass Culture", "Une visibilité gratuite et la crédibilité d'un tiers"],
+          ["Partenariats · hors-média", "Relais chez Bulle de Jeux et au conservatoire", "Atteindre le cœur de cible dans ses lieux de passion"]] } ]],
+      ["etapes", "Méthode et étapes", [
+        { etapes: [
+          ["Diagnostic", "Octobre 2025, avec la chargée du jeune public."],
+          ["Veille", "Communication de cinémas comparables et actualité manga, avec Bulle de Jeux."],
+          ["Date fixe", "Une séance chaque 2e vendredi du mois, à partir de janvier 2026."],
+          ["Charte et gabarit", "Création, puis validation par la direction du cinéma."],
+          ["Déclinaison mensuelle", "Sur tous les supports, à partir du matériel officiel fourni et validé par les distributeurs."],
+          ["Préparation des fichiers", "Selon leur destination : impression grand format, projection DCP flat et scope, écrans du hall, réseaux sociaux."],
+          ["Diffusion", "Chaque mois, sur l'ensemble du dispositif."],
+          ["Suivi", "Entrées après chaque séance, comparées aux années précédentes ; statistiques Instagram et newsletters."] ] } ]],
+      ["resultats", "Résultats", [
+        { kpis: [["220", "entrées en 2026"], ["95", "entrées en 2025"], ["11", "séances en 2026, contre 6"], ["12,8 %", "meilleur taux d'engagement Instagram"]] },
+        { sublbl: "Entrées par séance en 2026 (billetterie)" },
+        { bars: [["#55", 3], ["#56", 15], ["#57", 28], ["#58", 24], ["#59", 40], ["#60", 14], ["#61", 21], ["#62", 10], ["#63", 41], ["#64", 7], ["#65", 17]] },
+        { sublbl: "Instagram (Meta Business Suite, relevé du 13 décembre 2026)" },
+        { table: [["Publication", "Date", "Vues", "Couverture", "Interactions", "Engagement"],
+          ["#59 Look Back, annonce avec le distributeur", "5 mai 2026", "6,6 K", "2 637", "337", "12,8 %"],
+          ["#59 Look Back, retour en images", "8 mai 2026", "1,2 K", "440", "34", "7,7 %"],
+          ["#61 Ghost in the Shell", "6 juillet 2026", "624", "240", "12", "5,0 %"],
+          ["#64 Memories", "5 octobre 2026", "616", "260", "14", "5,4 %"],
+          ["#65 Si tu tends l'oreille (reel)", "12 novembre 2026", "863", "653", "42", "6,4 %"]] },
+        { p: "La publication faite avec le distributeur de #59 a touché quatre à dix fois plus de comptes que les autres, et c'est l'une des séances les plus fréquentées (40 entrées). Point de vigilance : l'audience touchée a surtout 25–34 ans, puis 18–24 ans ; les 15–17 ans restent peu visibles." },
+        { sublbl: "Newsletters (Boost Box Office)" },
+        { p: "Envoyées à environ 1 500 contacts, elles sont ouvertes par près d'un destinataire sur trois (33,88 % et 32,45 %), mais très peu cliquent vers la réservation (1,17 % et 0,81 %). Elles informent sans assez inciter à l'action." } ]],
+      ["evaluation", "Évaluation : prévu / réalisé", [
+        { table: [["Indicateur", "Prévu", "Réalisé 2026", "Décision"],
+          ["Entrées moyennes par séance", "30", "20", "Renforcer la relance dans les jours qui précèdent chaque séance"],
+          ["Séances à 30 entrées ou plus", "Toutes", "2 sur 11 (#59 et #63)", "Poursuivre le travail de notoriété du club lui-même"],
+          ["Entrées annuelles", "En hausse", "220, contre 95 en 2025", "Conserver la date fixe et la charte"],
+          ["Engagement Instagram", "Non fixé", "De 5,0 % à 12,8 %", "Privilégier les collaborations avec les distributeurs et les reels"],
+          ["Newsletters : ouverture / clic", "Non fixé", "33 % / moins de 1,2 %", "Bouton de réservation plus visible, envoi plus proche de la séance"]] },
+        { p: "Analyse critique : la hausse de fréquentation ne peut pas être attribuée à la seule charte, car la date fixe et le choix des films y contribuent aussi. Les écarts entre séances montrent que le club n'attire pas encore par lui-même." },
+        { p: "Pour la suite : un court questionnaire en sortie de salle (QR code) pour mesurer la reconnaissance du club, un suivi Instagram dès la première séance, et la collecte des contacts des spectateurs pour les relancer." } ]],
     ],
-    ba: [["img/avant-metropolis.jpg", "img/ja55-metropolis.jpg", "#55 Metropolis"], ["img/avant-oeuf.jpg", "img/ja56-oeuf-bleu.jpg", "#56"], ["img/avant-heron.jpg", "img/ja57-heron.jpg", "#57"]],
-    serie: [["img/ja55-metropolis.jpg", "#55"], ["img/ja56-oeuf-bleu.jpg", "#56"], ["img/ja56-oeuf-rouge.jpg", "#56 variante"], ["img/ja57-heron.jpg", "#57"], ["img/ja57-heron-profil.jpg", "#57 variante"], ["img/ja58-scarlet.jpg", "#58"], ["img/ja58-scarlet-rouge.jpg", "#58 variante"], ["img/ja59-lookback.jpg", "#59"], ["img/ja60-yakuza.jpg", "#60"]],
-    bilan: { txt: "Entrées par séance en 2026 (billetterie) : 11 séances et 220 entrées, contre 6 séances et 95 entrées en 2025.", data: [["#55", 3], ["#56", 15], ["#57", 28], ["#58", 24], ["#59", 40], ["#60", 14], ["#61", 21], ["#62", 10], ["#63", 41], ["#64", 7], ["#65", 17]] },
     annexes: [["Cahier des charges", "Impression des affiches #66"], ["Demandes de devis", "Exaprint, Ma Bonne Impression, L'Atelier 2up"], ["Charte graphique", "Couleurs, typographies, règles d'usage"]] },
   { id: "projet-02", n: "02", t: "XX", sub: "Projet à définir",
     a: "XX", periode: "XX", cond: "XX",
@@ -545,45 +619,45 @@ const PROJ = [
 
 /* ---------- Productions ---------- */
 const PROD = [
-  { t: "Jap'Anim Club · affiches mensuelles", a: "Cinéma Étoile Cosmos", ctx: "entreprise", img: "img/ja57-heron.jpg", gallery: [["img/ja55-metropolis.jpg", "#55 Métropolis"], ["img/ja56-oeuf-bleu.jpg", "#56 L'Œuf de l'ange"], ["img/ja56-oeuf-rouge.jpg", "#56 variante"], ["img/ja57-heron.jpg", "#57 Le Garçon et le Héron"], ["img/ja57-heron-profil.jpg", "#57 variante"], ["img/ja58-scarlet.jpg", "#58 Scarlet et l'éternité"], ["img/ja58-scarlet-rouge.jpg", "#58 variante"], ["img/ja59-lookback.jpg", "#59 Look Back"], ["img/ja60-yakuza.jpg", "#60 Le Dernier Souffle d'un Yakuza"], ["img/ja61-ghost.jpg", "#61 Ghost in the Shell"], ["img/ja62-laputa.jpg", "#62 Le Château dans le ciel"], ["img/ja63-akira.jpg", "#63 Akira"], ["img/ja64-memories.jpg", "#64 Memories"], ["img/ja65-oreille.jpg", "#65 Si tu tends l'oreille"], ["img/ja66-ongaku.jpg", "#66 On-Gaku : Notre rock !"]], c: "Vécue", team: "Projet seul", proj: "japanim",
-    d: "Nouvelle charte du club et une affiche par séance, en 120×160 dans la ville et en A3 chez les commerçants.", comp: ["C1", "C2", "C3", "C4"] },
-  { t: "Jap'Anim Club · réseaux sociaux et stats", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "En collaboration avec Eurozoom", img: "img/ig-lookback-1.jpg", gallery: [["img/ig-lookback-1.jpg", "Carrousel Look Back · 1/5"], ["img/ig-lookback-2.jpg", "Carrousel Look Back · 2/5"], ["img/ig-lookback-3.jpg", "Carrousel Look Back · 3/5"], ["img/ig-lookback-4.jpg", "Carrousel Look Back · 4/5"], ["img/ig-lookback-5.jpg", "Carrousel Look Back · 5/5"], ["img/ig-eurozoom-1.jpg", "Carrousel Eurozoom · 1/5"], ["img/ig-eurozoom-2.jpg", "Carrousel Eurozoom · 2/5"], ["img/ig-eurozoom-3.jpg", "Carrousel Eurozoom · 3/5"], ["img/ig-eurozoom-4.jpg", "Carrousel Eurozoom · 4/5"], ["img/ig-eurozoom-5.jpg", "Carrousel Eurozoom · 5/5"]], c: "Vécue", team: "Projet seul", proj: "japanim",
-    d: "Deux carrousels Instagram pour la séance #59 (Look Back) : l'un présente le film et son auteur, l'autre, publié en collaboration avec Eurozoom, revient sur la séance, les storyboards et shikishis offerts aux spectateurs, et l'actualité du film.", comp: ["C2", "C3", "C5"] },
-  { t: "Jap'Anim Club · cartons DCP et DOOH", a: "Cinéma Étoile Cosmos", ctx: "entreprise", img: "img/ja56-oeuf-bleu.jpg", c: "Vécue", team: "Projet seul", proj: "japanim",
-    d: "Déclinaison des affiches en cartons de pré-séance flat et scope, projetés en salle, et pour les écrans du hall.", comp: ["C2", "C3"] },
+  { t: "Jap'Anim Club · charte graphique et affiches mensuelles", a: "Cinéma Étoile Cosmos", ctx: "entreprise", img: "img/ja57-heron.jpg", gallery: [["img/ja55-metropolis.jpg", "#55 Métropolis"], ["img/ja56-oeuf-bleu.jpg", "#56 L'Œuf de l'ange"], ["img/ja56-oeuf-rouge.jpg", "#56 variante"], ["img/ja57-heron.jpg", "#57 Le Garçon et le Héron"], ["img/ja57-heron-profil.jpg", "#57 variante"], ["img/ja58-scarlet.jpg", "#58 Scarlet et l'éternité"], ["img/ja58-scarlet-rouge.jpg", "#58 variante"], ["img/ja59-lookback.jpg", "#59 Look Back"], ["img/ja60-yakuza.jpg", "#60 Le Dernier Souffle d'un Yakuza"], ["img/ja61-ghost.jpg", "#61 Ghost in the Shell"], ["img/ja62-laputa.jpg", "#62 Le Château dans le ciel"], ["img/ja63-akira.jpg", "#63 Akira"], ["img/ja64-memories.jpg", "#64 Memories"], ["img/ja65-oreille.jpg", "#65 Si tu tends l'oreille"], ["img/ja66-ongaku.jpg", "#66 On-Gaku : Notre rock !"]], c: "Vécue", team: "Projet seul", proj: "japanim",
+    d: "Charte graphique du club (couleurs, typographies, règles d'usage) et gabarit réutilisable, puis une affiche par séance, de #55 à #66 : en 120×160 aux arrêts de bus et en A3 chez les commerçants et partenaires. Un cadre sobre et constant qui met en valeur le film tout en rendant le club reconnaissable.", comp: ["C1", "C2", "C3", "C4"] },
+  { t: "Jap'Anim Club · newsletters, presse et réseaux sociaux", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "En collaboration avec Eurozoom", img: "img/ig-lookback-1.jpg", gallery: [["img/ig-lookback-1.jpg", "Carrousel Look Back · 1/5"], ["img/ig-lookback-2.jpg", "Carrousel Look Back · 2/5"], ["img/ig-lookback-3.jpg", "Carrousel Look Back · 3/5"], ["img/ig-lookback-4.jpg", "Carrousel Look Back · 4/5"], ["img/ig-lookback-5.jpg", "Carrousel Look Back · 5/5"], ["img/ig-eurozoom-1.jpg", "Carrousel Eurozoom · 1/5"], ["img/ig-eurozoom-2.jpg", "Carrousel Eurozoom · 2/5"], ["img/ig-eurozoom-3.jpg", "Carrousel Eurozoom · 3/5"], ["img/ig-eurozoom-4.jpg", "Carrousel Eurozoom · 4/5"], ["img/ig-eurozoom-5.jpg", "Carrousel Eurozoom · 5/5"]], c: "Vécue", team: "Projet seul", proj: "japanim",
+    d: "Newsletters du cinéma, relais dans la presse locale (actu.fr, Chelles Mag), offre Pass Culture et publications Instagram et Facebook. Exemple : les deux carrousels de la séance #59 Look Back, dont l'annonce publiée en collaboration avec Eurozoom, qui a touché 2 637 comptes avec 12,8 % d'engagement.", comp: ["C2", "C3", "C5"] },
+  { t: "Jap'Anim Club · cartons DCP et écrans du hall", a: "Cinéma Étoile Cosmos", ctx: "entreprise", img: "img/ja56-oeuf-bleu.jpg", c: "Vécue", team: "Projet seul", proj: "japanim",
+    d: "Déclinaison des affiches en cartons de pré-séance au format DCP, en flat et en scope (DCP-o-matic), projetés en salle avant les films, et en visuels 16×9 pour les écrans du hall.", comp: ["C2", "C3"] },
   { t: "Baise-en-ville · avant-première", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "En partenariat avec Le Pacte", img: "img/bev-infos.jpg", gallery: [["img/bev-invitation.jpg", "Invitation · avant-première"], ["img/bev-infos.jpg", "Post infos pratiques"], ["img/bev-pp.jpg", "Photo de profil Instagram"],
       { car: "Carrousel · Zoom sur William Lebghil", items: [["img/bev-zoom-1.jpg", "1/7"], ["img/bev-zoom-2.jpg", "2/7"], ["img/bev-zoom-3.jpg", "3/7"], ["img/bev-zoom-4.jpg", "4/7"], ["img/bev-zoom-5.jpg", "5/7"], ["img/bev-zoom-6.jpg", "6/7"], ["img/bev-zoom-7.jpg", "7/7"]] },
       { car: "Carrousel · Mais c'est quoi un Baise-en-ville ?", items: [["img/bev-cquoi-1.jpg", "1/2"], ["img/bev-cquoi-2.jpg", "2/2"]] },
       ["img/bev-reel-j11.mp4", "Reel · J-11", "img/bev-reel-j11.jpg"], ["img/bev-reel-j4.mp4", "Reel · J-4", "img/bev-reel-j4.jpg"]], c: "Vécue", team: "Projet seul",
     d: "Avant-première du mercredi 14 janvier 2026 à 20h, en présence de Martin Jauvat, réalisateur chellois et ancien caissier du Cosmos. Invitation, post infos pratiques, carrousels Instagram pour présenter le film et son casting, et reels de compte à rebours (J-11, J-4).", comp: ["C1", "C2", "C3"] },
-  { t: "Baise-en-ville · ciné-rencontre", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "En partenariat avec Le Pacte", img: "img/bev-affiche.jpg", gallery: [["img/bev-affiche.jpg", "Affiche"], ["img/bev-flyer-1.jpg", "Flyer · recto"], ["img/bev-flyer-2.jpg", "Flyer · verso"], ["img/bev-story.jpg", "Story 9×16"], ["img/bev-flat.jpg", "Visuel écran 16×9"],
+  { t: "Baise-en-ville · ciné-rencontre", a: "Le Pacte × Cinéma Étoile Cosmos", ctx: "entreprise", img: "img/bev-affiche.jpg", gallery: [["img/bev-affiche.jpg", "Affiche"], ["img/bev-flyer-1.jpg", "Flyer · recto"], ["img/bev-flyer-2.jpg", "Flyer · verso"], ["img/bev-story.jpg", "Story 9×16"], ["img/bev-flat.jpg", "Visuel écran 16×9"],
       { car: "Carrousel · Le coup de cœur du mois", items: [["img/bev-cdc-1.jpg", "1/4"], ["img/bev-cdc-2.mp4", "2/4 · vidéo", "img/bev-cdc-2.jpg"], ["img/bev-cdc-3.mp4", "3/4 · vidéo", "img/bev-cdc-3.jpg"], ["img/bev-cdc-4.mp4", "4/4 · vidéo", "img/bev-cdc-4.jpg"]] }], c: "Vécue", team: "Projet seul",
     d: "Ciné-rencontre du dimanche 1er février 2026, séance Sélection 15-25 de l'AFCAE, en présence du réalisateur Martin Jauvat, ancien caissier du Cosmos. Affiche, flyer recto verso, story, visuel écran et carrousel « Le coup de cœur du mois » : le message met en avant le lien du réalisateur avec Chelles.", comp: ["C1", "C2", "C3"] },
-  { t: "Nuit de l'Horreur · 31 octobre", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "Avec plusieurs distributeurs", img: "img/nuit-affiche.jpg", video: ["IFT-2yBFKpQ", "Bande-annonce"], gallery: [["img/nuit-teaser.jpg", "Affiche teaser"], ["img/nuit-affiche.jpg", "Affiche programme"]], c: "Vécue", team: "Design en binôme avec Mathis Vérité",
+  { t: "La Nuit de l'Horreur · 31 octobre 2026", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "Avec plusieurs distributeurs", img: "img/nuit-affiche.jpg", video: ["IFT-2yBFKpQ", "Bande-annonce"], gallery: [["img/nuit-teaser.jpg", "Affiche teaser"], ["img/nuit-affiche.jpg", "Affiche programme"]], c: "Vécue", team: "Design en binôme avec Mathis Vérité",
     d: "Marathon horreur du samedi 31 octobre 2026, de 21h à 7h : 5 films, pass à 25 €. Programmation, négociation des droits avec les distributeurs et campagne de communication, lancée par une affiche teaser puis l'affiche programme.", comp: ["C1", "C2", "C3", "C4", "C5"] },
-  { t: "Ciné-Frisson · cycle de juillet", a: "Cinéma Étoile Cosmos", ctx: "entreprise", img: "img/frisson-cycle.jpg", gallery: [["img/frisson-cycle.jpg", "Affiche du cycle"], ["img/frisson-obsession.jpg", "Affiche de séance · Obsession"]], c: "Vécue", team: "Projet seul",
+  { t: "Ciné-Frisson · cycle horreur de juillet 2026", a: "Cinéma Étoile Cosmos", ctx: "entreprise", img: "img/frisson-cycle.jpg", gallery: [["img/frisson-cycle.jpg", "Affiche du cycle"], ["img/frisson-obsession.jpg", "Affiche de séance · Obsession"]], c: "Vécue", team: "Projet seul",
     d: "Cycle horreur tous les vendredis de juillet 2026 à 20h, en VOSTFR (Obsession, Scream 7, Bring Her Back, Évanouis) : une affiche pour le cycle, déclinée en affiche par séance.", comp: ["C2", "C3"] },
   { t: "Soirée Beaujolais Nouveau · Premiers Crus", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "Avec la boulangerie du Parc et Cep & Malt", img: "img/beaujolais-affiche.jpg", gallery: [["img/beaujolais-carton-flat.jpg", "Carton de pré-séance · flat"]], c: "Vécue", team: "Projet seul",
     d: "Soirée spéciale du 20 novembre autour du film de Jérôme Le Maire, avec repas et Beaujolais Nouveau. Affiche et cartons de pré-séance flat et scope, dans un univers bordeaux et gravures de vigne.", comp: ["C2", "C3"] },
-  { t: "Festival de Cannes · cérémonie d'ouverture en direct", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "Retransmission avec Deluxe", img: "img/cannes-affiche.jpg", gallery: [["img/cannes-carton-flat.jpg", "Carton de pré-séance · flat"], ["img/cannes-carton-scope.jpg", "Carton de pré-séance · scope"]], c: "Vécue", team: "Projet seul",
+  { t: "Festival de Cannes · ouverture en direct", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "Retransmission avec Deluxe", img: "img/cannes-affiche.jpg", gallery: [["img/cannes-carton-flat.jpg", "Carton de pré-séance · flat"], ["img/cannes-carton-scope.jpg", "Carton de pré-séance · scope"]], c: "Vécue", team: "Projet seul",
     d: "Retransmission en direct de la cérémonie d'ouverture du 79e Festival de Cannes, le 12 mai 2026, avec La Vénus électrique. Affiche A2 Art déco, cartons de pré-séance flat et scope.", comp: ["C2", "C3"] },
   { t: "Opéra sur grand écran · Tosca", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "Opéra national de Paris", img: "img/tosca-affiche.jpg", c: "Vécue", team: "Projet seul",
     gallery: [["img/tosca-flyer-recto.jpg", "Flyer A5 · recto"], ["img/tosca-flyer-verso.jpg", "Flyer A5 · verso"], ["img/tosca-story.jpg", "Story Instagram"], ["img/tosca-newsletter.jpg", "Visuel newsletter"], ["img/tosca-flat.jpg", "Carton de pré-séance · flat"], ["img/tosca-scope.jpg", "Carton de pré-séance · scope"]],
     d: "Retransmission de Tosca de Puccini, mise en scène par Pierre Audi, le 12 avril. Une campagne complète en sept supports : affiche A3, flyer A5 recto verso avec synopsis et distribution, story, newsletter et cartons de pré-séance flat et scope, avec la mise en avant du Pass Culture.", comp: ["C2", "C3"] },
-  { t: "Instagram · nouvelles formules confiserie", a: "Cinéma Étoile Cosmos", ctx: "entreprise", img: "img/ig-confiserie-1.jpg", gallery: [["img/ig-confiserie-2.jpg", "Slide 2/4"], ["img/ig-confiserie-3.jpg", "Slide 3/4"], ["img/ig-confiserie-4.jpg", "Slide 4/4"]], c: "Vécue", team: "Projet seul",
+  { t: "Instagram · formules confiserie", a: "Cinéma Étoile Cosmos", ctx: "entreprise", img: "img/ig-confiserie-1.jpg", gallery: [["img/ig-confiserie-2.jpg", "Slide 2/4"], ["img/ig-confiserie-3.jpg", "Slide 3/4"], ["img/ig-confiserie-4.jpg", "Slide 4/4"]], c: "Vécue", team: "Projet seul",
     d: "Carrousel « On va vous régaler » pour annoncer les nouvelles formules pop-corn et boisson : une couleur par formule (petit, moyen, grand) et la réduction carte fidélité mise en avant.", comp: ["C2", "C3"] },
-  { t: "Opéras · retransmissions", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "Avec Pathé Live · Metropolitan Opera", c: "Vécue", team: "Projet seul",
+  { hidden: true, t: "Opéras · retransmissions", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "Avec Pathé Live · Metropolitan Opera", c: "Vécue", team: "Projet seul",
     d: "Communication des retransmissions d'opéras au Cosmos. Description à compléter.", comp: ["C2", "C3"] },
-  { t: "Ciné-club documentaire · saison 2025-2026", a: "Cinéma Étoile Cosmos", ctx: "entreprise", part: "Séances suivies d'un échange avec la programmatrice", img: "img/cineclub-2.jpg", c: "Vécue", team: "Projet seul",
+  { t: "Ciné-club documentaire · affiches de la saison 2025", a: "Alice Bertrand · ciné-club documentaire", ctx: "entreprise", part: "Séances suivies d'un échange avec la programmatrice", img: "img/cineclub-2.jpg", c: "Vécue", team: "Projet seul",
     gallery: [["img/cineclub-3.jpg", "#3 Les Glaneurs et la Glaneuse"], ["img/cineclub-4.jpg", "#4 Cow"], ["img/cineclub-5.jpg", "#5 Soy Libre"], ["img/cineclub-6.jpg", "#6 Leviathan"], ["img/cineclub-7.jpg", "#7 Sans soleil"], ["img/cineclub-8.jpg", "#8 Nous"], ["img/cineclub-9.jpg", "#9 Chroniques d'un été"]],
     d: "Une affiche A2 par séance, chaque troisième jeudi du mois, de Frederick Wiseman à Agnès Varda et Chris Marker. Un logotype jaune « cine club » qui fait le lien entre des images très différentes, et une mise en page qui s'adapte à chaque film.", comp: ["C2", "C3"] },
-  { t: "Communiqué de presse · 8 mars", a: "Tandem Distribution", ctx: "scolaire", img: "img/tandem-cp-1.jpg", gallery: [["img/tandem-cp-1.jpg", "Page · 1/3"], ["img/tandem-cp-2.jpg", "Page · 2/3"], ["img/tandem-cp-3.jpg", "Page · 3/3"]], c: "Simulée", team: "Projet seul",
+  { t: "Communiqué de presse · 8 mars 2026", a: "Tandem Distribution", ctx: "scolaire", img: "img/tandem-cp-1.jpg", gallery: [["img/tandem-cp-1.jpg", "Page · 1/3"], ["img/tandem-cp-2.jpg", "Page · 2/3"], ["img/tandem-cp-3.jpg", "Page · 3/3"]], c: "Simulée", team: "Projet seul",
     d: "Communiqué invitant les salles Art et Essai à programmer une semaine de cinéma queer et engagé pour la Journée internationale des droits des femmes.", comp: ["C1", "C2", "C3"] },
   { hidden: true, t: "Catalogue produits", a: "Kaleidos", ctx: "scolaire", img: "img/kaleidos-1.jpg", gallery: [["img/kaleidos-1.jpg", "Page · 1/7"], ["img/kaleidos-2.jpg", "Page · 2/7"], ["img/kaleidos-3.jpg", "Page · 3/7"], ["img/kaleidos-4.jpg", "Page · 4/7"], ["img/kaleidos-5.jpg", "Page · 5/7"], ["img/kaleidos-6.jpg", "Page · 6/7"], ["img/kaleidos-7.jpg", "Page · 7/7"]], c: "Simulée", team: "Projet seul",
     d: "Conception et mise en page d'un catalogue de produits, en version imprimée et en version digitale.", comp: ["C1", "C2"] },
   { hidden: true, t: "Dossier de presse · nouvelle crème visage", a: "Typology", ctx: "scolaire", img: "img/typology-dp-01.jpg", gallery: [["img/typology-dp-01.jpg", "Page 1/10"], ["img/typology-dp-02.jpg", "Page 2/10"], ["img/typology-dp-03.jpg", "Page 3/10"], ["img/typology-dp-04.jpg", "Page 4/10"], ["img/typology-dp-05.jpg", "Page 5/10"], ["img/typology-dp-06.jpg", "Page 6/10"], ["img/typology-dp-07.jpg", "Page 7/10"], ["img/typology-dp-08.jpg", "Page 8/10"], ["img/typology-dp-09.jpg", "Page 9/10"], ["img/typology-dp-10.jpg", "Page 10/10"]], c: "Simulée", team: "Projet en équipe",
     d: "Dossier de presse annonçant la nouvelle formule de la crème visage à 9 ingrédients de Typology : rédaction et mise en page au format paysage.", comp: ["C1", "C2"] },
-  { t: "Identité visuelle · logo La Gaîté by Deezer", a: "La Gaîté Lyrique", ctx: "scolaire", img: "img/gaite-logo.jpg", gallery: [["img/gaite-logo.jpg", "Logo principal"], ["img/gaite-logo-nuit.jpg", "Version fond Nuit Rappel"], ["img/gaite-logo-cyan.jpg", "Version fond Cyan Décibel"], ["img/gaite-declinaisons.jpg", "Déclinaisons de couleurs"], ["img/gaite-monogramme.jpg", "Monogramme (G)"], ["img/gaite-monogramme-cyan.jpg", "Monogramme · cyan"], ["img/gaite-monogramme-nuit.jpg", "Monogramme · nuit"], ["img/gaite-monogramme-blanc.jpg", "Monogramme · blanc"], ["img/gaite-palette.jpg", "Palette de couleurs"]], c: "Simulée", team: "Projet en équipe",
+  { t: "Logo et monogramme · La Gaîté by Deezer", a: "La Gaîté Lyrique", ctx: "scolaire", img: "img/gaite-logo.jpg", gallery: [["img/gaite-logo.jpg", "Logo principal"], ["img/gaite-logo-nuit.jpg", "Version fond Nuit Rappel"], ["img/gaite-logo-cyan.jpg", "Version fond Cyan Décibel"], ["img/gaite-declinaisons.jpg", "Déclinaisons de couleurs"], ["img/gaite-monogramme.jpg", "Monogramme (G)"], ["img/gaite-monogramme-cyan.jpg", "Monogramme · cyan"], ["img/gaite-monogramme-nuit.jpg", "Monogramme · nuit"], ["img/gaite-monogramme-blanc.jpg", "Monogramme · blanc"], ["img/gaite-palette.jpg", "Palette de couleurs"]], c: "Simulée", team: "Projet en équipe",
     d: "Création d'un logo et de son monogramme (G) pour La Gaîté by Deezer : lettrage à la texture vibrante, forme organique et palette de 5 couleurs nommées (Nuit Rappel, Bleu Frisson, Bleu Vinyle, Cyan Décibel, Blanc Balance), déclinées sur différents fonds.", comp: ["C1", "C2"] },
   { t: "Posts Instagram · concerts de janvier", a: "La Gaîté Lyrique", ctx: "scolaire", img: "img/gaite-post-oklou.jpg", gallery: [["img/gaite-post-miki.jpg", "Post · Miki, sam. 9 janv."], ["img/gaite-post-oklou.jpg", "Post · Oklou, ven. 15 janv."], ["img/gaite-post-myd.jpg", "Post · Myd, sam. 16 janv."], ["img/gaite-teaser-miki.jpg", "Teaser · Miki"], ["img/gaite-teaser-oklou.jpg", "Teaser · Oklou"], ["img/gaite-teaser-myd.jpg", "Teaser · Myd"]], c: "Simulée", team: "Projet en équipe",
     d: "Série de posts Instagram 4:5 pour annoncer trois dates (Miki, Oklou, Myd) avec la nouvelle identité La Gaîté by Deezer : un teaser photo par artiste, puis un post d'annonce avec le monogramme (G), la date, l'horaire et le lien de billetterie.", comp: ["C2", "C3"] },
@@ -681,7 +755,20 @@ function renderProject(id) {
   const sec = (key, title, body) => { secs.push([key, title]); return `<section class="psec" id="${p.id}-${key}"><div class="psec__t"><span class="num">${String(secs.length).padStart(2, "0")}</span><h3>${title}</h3></div><div class="stack">${body}</div></section>`; };
   const todo = t => `<p class="todo">${t}</p>`;
   const max = p.bilan && p.bilan.data ? Math.max(...p.bilan.data.map(d => d[1])) : 0;
-  const body =
+  const blk = x =>
+    x.p ? `<p style="font-size:18px">${x.p}</p>` :
+    x.quote ? `<blockquote class="pquote">${x.quote}</blockquote>` :
+    x.sublbl ? `<p class="sublbl" style="margin-top:var(--e2)">${x.sublbl}</p>` :
+    x.swot ? `<div class="swot">${x.swot.map(([t, l]) => `<div class="swot__c"><p class="kicker">${t}</p><ul>${l.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("")}</div>` :
+    x.cards ? `<div class="pcards">${x.cards.map(([t, d]) => `<div class="pcard2"><h4>${t}</h4><p>${d}</p></div>`).join("")}</div>` :
+    x.kpis ? `<div class="kpis">${x.kpis.map(([v, l]) => `<div class="kpi"><strong>${v}</strong><span>${l}</span></div>`).join("")}</div>` :
+    x.table ? `<div class="ptable"><table><thead><tr>${x.table[0].map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${x.table.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div>` :
+    x.etapes ? `<ol class="etapes">${x.etapes.map(([a, b]) => `<li><div><strong>${a}</strong><span class="muted">${b}</span></div></li>`).join("")}</ol>` :
+    x.ba ? `<p class="sublbl">Avant / après</p><div class="ba">${x.ba.map(([a, b, l]) => `<figure><div class="pair"><img class="zoom" src="${a}" alt="${l}, ancienne affiche"><img class="zoom" src="${b}" alt="${l}, nouvelle affiche"></div><figcaption>${l} : avant, puis après la refonte</figcaption></figure>`).join("")}</div>` :
+    x.serie ? `<p class="sublbl" style="margin-top:var(--e2)">La série</p><div class="serie">${x.serie.map(([s, l]) => `<figure><img class="zoom" src="${s}" alt="Affiche ${l}"><figcaption>${l}</figcaption></figure>`).join("")}</div>` :
+    x.bars ? (() => { const m = Math.max(...x.bars.map(d => d[1])); return `<div class="bars" role="img" aria-label="Entrées par séance : ${x.bars.map(d => d[1]).join(", ")}">${x.bars.map(([l, v]) => `<div class="bar"><span class="bar__lbl">${l}</span><div class="bar__track"><div class="bar__fill" data-w="${v / m * 100}"></div></div><span class="bar__val" data-v="${v}">${v}</span></div>`).join("")}</div>`; })() : "";
+  const body = p.secs ? p.secs.map(([k, t, bl]) => sec(k, t, bl.map(blk).join(""))).join("") +
+    sec("annexes", "Annexes", `<div class="annexes">${p.annexes.map(([a, b]) => `<div class="annexe"><span class="annexe__ic" aria-hidden="true">PDF</span><strong>${a}</strong><span class="muted" style="font-size:15px">${b}</span><span class="status">Document à intégrer</span></div>`).join("")}</div>`) :
     sec("etapes", "Étapes et coulisses", p.etapes ? `<ol class="etapes">${p.etapes.map(([a, b]) => `<li><div><strong>${a}</strong><span class="muted">${b}</span></div></li>`).join("")}</ol>` : todo("Étapes, veille et pistes créatives à compléter.")) +
     sec("realisations", "Réalisations",
       (p.ba ? `<p class="sublbl">Avant / après</p><div class="ba">${p.ba.map(([a, b, l]) => `<figure><div class="pair"><img class="zoom" src="${a}" alt="${l}, ancienne affiche"><img class="zoom" src="${b}" alt="${l}, nouvelle affiche"></div><figcaption>${l} : avant, puis après la refonte</figcaption></figure>`).join("")}</div>` : "") +
