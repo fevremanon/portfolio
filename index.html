@@ -173,8 +173,16 @@ p { margin: 0; max-width: 65ch; }
 .swot__c:nth-child(2), .swot__c:nth-child(4) { background: var(--carte-2); }
 .swot__c ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: 16px; }
 .pquote { margin: 0; padding: 22px 26px; border-left: 5px solid var(--violet); background: var(--violet-clair); border-radius: 0 12px 12px 0; font: 700 clamp(18px, 2vw, 22px)/1.4 var(--f); }
-.pcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.pcard2 { background: var(--carte); border-radius: 8px; padding: 20px 22px; }
+.pimg { margin: 0; border-radius: 12px; overflow: hidden; background: var(--noir); }
+.pimg img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+.psplit { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: center; background: var(--carte); border-radius: 12px; padding: 18px; }
+.psplit figure { margin: 0; background: #14151b; border-radius: 10px; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; }
+.psplit img { width: 85%; height: 85%; object-fit: contain; cursor: zoom-in; }
+.psplit h4 { margin: 0 0 8px; font: 800 18px var(--f); color: var(--violet); }
+.psplit p { margin: 0; font-size: 16px; line-height: 1.5; }
+@media (max-width: 640px) { .psplit { grid-template-columns: 1fr; } .psplit figure { max-width: 220px; } }
+.pcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.pcard2 { background: #fff; border-radius: 8px; padding: 20px 22px; }
 .pcard2 h4 { margin: 0 0 8px; font: 800 18px var(--f); color: var(--violet); }
 .pcard2 p { margin: 0; font-size: 16px; line-height: 1.5; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
@@ -557,9 +565,31 @@ const PROJ = [
       ["avant", "Avant / après", [
         { quote: "Comment rendre le club reconnaissable au premier coup d'œil, alors que chaque affiche avait son propre style ?" },
         { ba: [["img/avant-metropolis.jpg", "img/ja55-metropolis.jpg", "#55 Metropolis"], ["img/avant-oeuf.jpg", "img/ja56-oeuf-bleu.jpg", "#56"], ["img/avant-heron.jpg", "img/ja57-heron.jpg", "#57"]] } ]],
+      ["charte", "La charte graphique", [
+        { img: ["img/charte-logo.jpg", "Logo Jap'Anim sur l'affiche #61 : JAP ANIM en lettres contour, deux poissons entre les mots, #61 au-dessus du M, signature dessous"] },
+        { cards: [["JAP ANIM", "CY Grotesk V3, taille 100, effet contour épaisseur 50, avec un espace entre JAP et ANIM."], ["Les poissons", "Deux poissons entremêlés remplacent l'apostrophe."], ["Le #numéro", "Le numéro de la séance, précédé d'un #, commence au-dessus du M."], ["La signature", "« présenté par cinéma étoile cosmos », même police, sans contour, taille 17."]] },
+        { split: ["img/charte-poissons.png", "Les deux carpes koï entremêlées du logo", "<h4>Deux carpes koï à la place de l'apostrophe</h4><p>Au Japon, la koï symbolise la persévérance : selon la légende, celle qui remonte la cascade devient dragon. Deux koï qui tournent l'une autour de l'autre évoquent l'harmonie et le lien, comme un yin et un yang. Pour le club : le Japon en un signe, et l'idée de partager sa passion ensemble.</p>"] },
+        { split: ["img/charte-ticket.jpg", "Ticket de cinéma blanc avec le prix 5 €", "<h4>Le ticket</h4><p>Un petit ticket de cinéma blanc avec le prix, en CY Grotesk V3. Seule la couleur du prix change : elle reprend une couleur forte de l'affiche du film.</p>"] },
+        { sublbl: "Typographies et texte de l'affiche" },
+        { table: [["Élément", "Police", "Taille", "Graisse"],
+          ["JAP ANIM", "CY Grotesk V3", "100 · contour 50", "—"],
+          ["Signature, #numéro, prix", "CY Grotesk V3", "17 (signature)", "—"],
+          ["Date · horaire · VOSTFR", "CY Grotesk V3 Wide", "29,9", "Gras"],
+          ["Titre du film", "CY Grotesk V3 Wide", "46,7", "Gras"],
+          ["Réalisateur", "CY Grotesk V3 Wide", "17", "Normal"],
+          ["Info de séance (réduction, partenaire)", "CY Grotesk V3 Wide", "27,2", "Gras"]] },
+        { quote: "Ven.10 Juillet à 18h30 - VOSTFR" },
+        { p: "La date s'écrit toujours ainsi : le jour en 3 lettres suivi d'un point (Lun. Mar. Mer. Jeu. Ven. Sam. Dim.), le numéro sur deux chiffres, le mois en toutes lettres, l'horaire, puis la version." },
+        { img: ["img/charte-bas.jpg", "Bas de l'affiche #61 : date, titre, réalisateur, réduction chez Bulle de Jeux, réservation et logos"] },
+        { sublbl: "Le pied d'affiche, en bas à droite" },
+        { img: ["img/charte-pied.jpg", "Pied de l'affiche : adresse, IPNS, crédit design, logos du cinéma, de Bulle de Jeux, du distributeur et de la Ville de Chelles"] },
+        { cards: [["L'adresse", "22 avenue de la Résistance, 77500 Chelles."], ["IPNS", "Seulement sur les A3 imprimées au cinéma, pas sur les 120×160 imprimées par la ville pour les abribus."], ["Le crédit", "Design © Manon Fèvre · Cinéma Étoile Cosmos."], ["Les logos", "Une barre, le cinéma et Bulle de Jeux, une barre, le distributeur, puis la Ville de Chelles."]] },
+        { sublbl: "Couleurs et règles" },
+        { cards: [["Tout en blanc", "Le texte est toujours blanc, sur un bas d'affiche assombri par un dégradé pour rester lisible. Exception : une info bonus lors d'une collaboration avec un distributeur (#59 avec Eurozoom)."], ["À faire", "Un visuel de film fort, validé par le distributeur ; logo, ticket et texte toujours à la même place ; seuls le #numéro, le visuel, la couleur du prix et les infos changent."], ["À éviter", "Remplir le contour de JAP ANIM, remettre une apostrophe, déformer le logo, écrire en couleur."]] },
+        { p: "Sur les cartons projetés en salle, toujours un QR code vers le site du cinéma." } ]],
       ["serie", "La série", [
         { serie: [["img/ja55-metropolis.jpg", "#55"], ["img/ja56-oeuf-bleu.jpg", "#56"], ["img/ja57-heron.jpg", "#57"], ["img/ja58-scarlet.jpg", "#58"], ["img/ja59-lookback.jpg", "#59"], ["img/ja60-yakuza.jpg", "#60"], ["img/ja61-ghost.jpg", "#61"], ["img/ja62-laputa.jpg", "#62"], ["img/ja63-akira.jpg", "#63"], ["img/ja64-memories.jpg", "#64"], ["img/ja65-oreille.jpg", "#65"], ["img/ja66-ongaku.jpg", "#66"]] },
-        { cards: [["Un cadre sobre", "Il met en valeur le visuel du film au lieu de le concurrencer."], ["Un gabarit", "Seuls le visuel et les infos changent : chaque support se crée plus vite."], ["Le numéro de séance", "Il donne une continuité à la série et rappelle l'histoire du club."]] } ]],
+      ]],
       ["declinaisons", "Une séance, tous les supports", [
         { p: "Exemple avec #61 Ghost in the Shell : la même charte, adaptée aux contraintes de chaque support." },
         { kit: [["img/ja61-ghost.jpg", "Affiche 120×160 et A3"], ["img/ja61-story.jpg", "Story Instagram"], ["img/ja61-flat.jpg", "Carton DCP flat"], ["img/ja61-scope.jpg", "Carton DCP scope"], ["img/ja61-nl.jpg", "Newsletter"]] },
@@ -728,6 +758,8 @@ function renderProject(id) {
   const blk = x =>
     x.p ? `<p style="font-size:18px">${x.p}</p>` :
     x.quote ? `<blockquote class="pquote">${x.quote}</blockquote>` :
+    x.img ? `<figure class="pimg"><img class="zoom" src="${x.img[0]}" alt="${x.img[1]}"></figure>` :
+    x.split ? `<div class="psplit"><figure><img class="zoom" src="${x.split[0]}" alt="${x.split[1]}"></figure><div>${x.split[2]}</div></div>` :
     x.sublbl ? `<p class="sublbl" style="margin-top:var(--e2)">${x.sublbl}</p>` :
     x.swot ? `<div class="swot">${x.swot.map(([t, l]) => `<div class="swot__c"><p class="kicker">${t}</p><ul>${l.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("")}</div>` :
     x.cards ? `<div class="pcards">${x.cards.map(([t, d]) => `<div class="pcard2"><h4>${t}</h4><p>${d}</p></div>`).join("")}</div>` :
