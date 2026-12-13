@@ -330,7 +330,7 @@ a.ccard { text-decoration: none; }
   .minfo { position: static; }
 }
 @media (max-width: 640px) {
-  .nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; min-width: 0; }
   .nav ul::-webkit-scrollbar { display: none; }
   .nav ul a { padding: 8px 12px; font-size: 14px; white-space: nowrap; }
   .stackposters { display: none; }
@@ -732,8 +732,7 @@ function renderProject(id) {
     x.serie ? `<div class="serie">${x.serie.map(([s, l]) => `<figure><img class="zoom" src="${s}" alt="Affiche ${l}"><figcaption>${l}</figcaption></figure>`).join("")}</div>` :
     x.kit ? `<div class="kit">${x.kit.map(([s, l]) => `<figure><img class="zoom" src="${s}" alt="${l}"><figcaption>${l}</figcaption></figure>`).join("")}</div>` :
     x.bars ? (() => { const m = Math.max(...x.bars.map(d => d[1])); return `<div class="bars" role="img" aria-label="Entrées par séance : ${x.bars.map(d => d[1]).join(", ")}">${x.bars.map(([l, v]) => `<div class="bar"><span class="bar__lbl">${l}</span><div class="bar__track"><div class="bar__fill" data-w="${v / m * 100}"></div></div><span class="bar__val" data-v="${v}">${v}</span></div>`).join("")}</div>`; })() : "";
-  const body = p.secs ? p.secs.map(([k, t, bl]) => sec(k, t, bl.map(blk).join(""))).join("") +
-    sec("annexes", "Annexes", `<div class="annexes">${p.annexes.map(([a, b]) => `<div class="annexe"><span class="annexe__ic" aria-hidden="true">PDF</span><strong>${a}</strong><span class="muted" style="font-size:15px">${b}</span><span class="status">Document à intégrer</span></div>`).join("")}</div>`) :
+  const body = p.secs ? p.secs.map(([k, t, bl]) => sec(k, t, bl.map(blk).join(""))).join("") :
     sec("etapes", "Étapes et coulisses", p.etapes ? `<ol class="etapes">${p.etapes.map(([a, b]) => `<li><div><strong>${a}</strong><span class="muted">${b}</span></div></li>`).join("")}</ol>` : todo("Étapes, veille et pistes créatives à compléter.")) +
     sec("realisations", "Réalisations",
       (p.ba ? `<p class="sublbl">Avant / après</p><div class="ba">${p.ba.map(([a, b, l]) => `<figure><div class="pair"><img class="zoom" src="${a}" alt="${l}, ancienne affiche"><img class="zoom" src="${b}" alt="${l}, nouvelle affiche"></div><figcaption>${l} : avant, puis après la refonte</figcaption></figure>`).join("")}</div>` : "") +
