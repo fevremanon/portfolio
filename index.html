@@ -95,6 +95,8 @@ p { margin: 0; max-width: 65ch; }
 
 .head-row { display: flex; align-items: end; justify-content: space-between; gap: var(--e2); flex-wrap: wrap; margin: var(--e4) 0 var(--e3); }
 .projets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.projets:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.projets:has(> :only-child) .pcard { aspect-ratio: 21 / 8; }
 .pcard { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--r-l); overflow: hidden; text-decoration: none; color: #fff; background: var(--noir); isolation: isolate; transition: transform .5s var(--spring); }
 .pcard:hover { transform: translateY(-8px) scale(1.015); }
 .pcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--soft); z-index: -2; }
@@ -410,9 +412,9 @@ a.ccard { text-decoration: none; }
       <div class="head-row">
         <div class="stack" style="gap:10px">
           <p class="kicker">Les projets</p>
-          <h2>Dans les coulisses de 3 projets</h2>
+          <h2>Dans les coulisses de mon projet</h2>
         </div>
-        <p class="note">Pour chacun : le contexte, la veille, mes choix, les supports et les résultats.</p>
+        <p class="note">Le contexte, mes choix, les supports et les résultats.</p>
       </div>
       <div class="projets" id="projets"></div>
 
@@ -533,7 +535,6 @@ a.ccard { text-decoration: none; }
       <div class="contact">
         <a class="ccard" href="mailto:manonfevre@icloud.com"><span class="ccard__ic" aria-hidden="true">@</span><h3>Mail</h3><p class="muted">manonfevre@icloud.com</p></a>
         <a class="ccard" href="https://www.linkedin.com/in/manon-f-974140279/" target="_blank" rel="noopener"><span class="ccard__ic" aria-hidden="true">in</span><h3>LinkedIn</h3><p class="muted">Manon Fèvre</p></a>
-        <div class="ccard"><span class="ccard__ic" aria-hidden="true">ig</span><h3>Instagram</h3><p class="muted">À ajouter</p></div>
         <div class="ccard"><span class="ccard__ic" aria-hidden="true">◎</span><h3>Lieu de travail</h3><p class="muted">Cinéma Étoile Cosmos<br>22 avenue de la Résistance, 77500 Chelles</p></div>
       </div>
     </div>
@@ -669,7 +670,7 @@ function slidePill(container, active) {
 }
 
 /* accueil : projets */
-document.getElementById("projets").innerHTML = PROJ.map((p, i) => `
+document.getElementById("projets").innerHTML = PROJ.filter(p => p.t !== "XX").map((p, i) => `
   <a class="pcard${p.img ? "" : " pcard--ph" + (i % 2 ? " alt" : "")}" href="#projet-${p.id}">
     ${p.img ? `<img src="${p.img}" alt="">` : `<span class="ph-icon" aria-hidden="true">${p.n}</span>`}
     <span class="pcard__num">Projet ${p.n}</span>
