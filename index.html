@@ -350,6 +350,7 @@ a.ccard { text-decoration: none; }
       <ul id="navlist">
         <span class="nav__pill" aria-hidden="true"></span>
         <li><a href="#accueil" data-nav="accueil">Accueil</a></li>
+        <li><a href="#projet-japanim" data-nav="projet">Mon projet</a></li>
         <li><a href="#productions" data-nav="productions">Mes productions</a></li>
         <li><a href="#cv" data-nav="cv">CV interactif</a></li>
         <li><a href="#contact" data-nav="contact">Me contacter</a></li>
@@ -786,7 +787,7 @@ function route() {
   if (h.startsWith("projet-")) v = renderProject(h.slice(7)) ? "projet" : "accueil";
   if (![...views].some(x => x.dataset.view === v)) v = "accueil";
   views.forEach(x => { x.hidden = x.dataset.view !== v; if (!x.hidden) { x.style.animation = "none"; x.offsetHeight; x.style.animation = ""; } });
-  const cur = v === "projet" ? "accueil" : v;
+  const cur = v;
   let active = null;
   navlist.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === cur) { a.setAttribute("aria-current", "page"); active = a; } else a.removeAttribute("aria-current"); });
   slidePill(navlist, active);
