@@ -32,6 +32,9 @@ body { margin: 0; background: var(--fond); color: var(--noir); font: 500 18px/1.
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+/* échelle générale du site, un peu plus petite */
+html { zoom: .85; }
+@media (max-width: 640px) { html { zoom: .92; } }
 h1, h2, h3 { margin: 0; font-weight: 900; letter-spacing: -.03em; line-height: 1; text-wrap: balance; }
 h1 { font-size: clamp(48px, 7vw, 92px); }
 h2 { font-size: clamp(40px, 5.5vw, 68px); }
@@ -637,8 +640,9 @@ function slidePill(container, active) {
   const pill = container.querySelector(".nav__pill, .tabs__pill");
   if (!pill || !active) return;
   const c = container.getBoundingClientRect(), a = active.getBoundingClientRect();
-  pill.style.left = `${a.left - c.left + container.scrollLeft}px`; pill.style.width = `${a.width}px`;
-  pill.style.top = `${a.top - c.top}px`; pill.style.height = `${a.height}px`; pill.style.bottom = "auto";
+  const z = c.width / container.offsetWidth || 1; // tient compte du zoom général du site
+  pill.style.left = `${(a.left - c.left) / z + container.scrollLeft}px`; pill.style.width = `${a.width / z}px`;
+  pill.style.top = `${(a.top - c.top) / z}px`; pill.style.height = `${a.height / z}px`; pill.style.bottom = "auto";
 }
 
 /* accueil : projets */
